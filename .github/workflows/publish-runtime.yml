@@ -1,0 +1,87 @@
+name: Publish verified runtime archives
+on:
+  push:
+    branches: [runtime-delivery]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: runtime-release-0.10.0-qa.116
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/runtime-delivery'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ha-server-0.10.0-qa.116
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reassemble and inspect verified archives
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re, zipfile
+          expected={'amd64':'38fe1799fd8368ce7003e086240e560c933168450634df527e92b02c2c53936e','aarch64':'582f778dfd61fde45c95b10bf7c4d20876b4f91e34efffc03397d0c04b4455f5'}
+          top={'repository.yaml','archivist/CHANGELOG.md','archivist/DOCS.md','archivist/Dockerfile','archivist/LICENSE.md','archivist/README.md','archivist/THIRD-PARTY-NOTICES.md','archivist/archivist','archivist/config.yaml','archivist/icon.png','archivist/logo.png','archivist/run.sh'}
+          for arch, digest in expected.items():
+              directory=pathlib.Path('parts')/arch
+              chunks=sorted(directory.iterdir())
+              assert chunks and all(c.is_file() and c.name == f'{i:04d}.bin' for i,c in enumerate(chunks)), 'Missing or unexpected chunks'
+              output=pathlib.Path(os.environ['RUNNER_TEMP'])/f'Archivist-Server-0.10.0-qa.116-Home-Assistant-{arch}.zip'
+              h=hashlib.sha256()
+              with output.open('wb') as out:
+                  for chunk in chunks:
+                      data=chunk.read_bytes(); h.update(data); out.write(data)
+              assert h.hexdigest()==digest, 'Archive checksum mismatch'
+              with zipfile.ZipFile(output) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names)) and top.issubset(names), 'Duplicate or missing members'
+                  for name in names:
+                      assert not name.startswith('/') and all(x not in ('','.','..') for x in name.split('/')), 'Unsafe path'
+                      if name in top: continue
+                      assert re.fullmatch(r'archivist/notices/(?:[A-Za-z0-9_.@+-]+/)*[A-Za-z0-9_.@+-]+',name), 'Unapproved archive member'
+                      assert not name.lower().endswith(('.go','.py','.js','.ts','.c','.h','.sh')), 'Source file in notices'
+                  assert z.testzip() is None, 'Corrupt ZIP member'
+          print('Both pinned archives and their runtime-only member sets verified')
+          PY
+      - name: Create or recover draft and verify assets
+        run: |
+          set -euo pipefail
+          names=("Archivist-Server-0.10.0-qa.116-Home-Assistant-amd64.zip" "Archivist-Server-0.10.0-qa.116-Home-Assistant-aarch64.zip")
+          if ! gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/release.json"; then
+            tag_status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")
+            test "$tag_status" = 404
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "Archivist Server 0.10.0 QA116 for Home Assistant" --notes 'Verified Home Assistant runtime installation archives.'
+            gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/release.json"
+          fi
+          draft=$(jq -r .isDraft "$RUNNER_TEMP/release.json")
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/release-api.json"
+          jq -e '[.assets[].name] | all(. == "Archivist-Server-0.10.0-qa.116-Home-Assistant-amd64.zip" or . == "Archivist-Server-0.10.0-qa.116-Home-Assistant-aarch64.zip")' "$RUNNER_TEMP/release-api.json" >/dev/null
+          for name in "${names[@]}"; do
+            if jq -e --arg name "$name" '.assets | any(.name == $name)' "$RUNNER_TEMP/release-api.json" >/dev/null; then
+              mkdir -p "$RUNNER_TEMP/downloaded"
+              gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/downloaded"
+              test "$(sha256sum "$RUNNER_TEMP/downloaded/$name" | cut -d ' ' -f 1)" = "$(sha256sum "$RUNNER_TEMP/$name" | cut -d ' ' -f 1)"
+            else
+              test "$draft" = true
+              gh release upload "$TAG" "$RUNNER_TEMP/$name"
+            fi
+          done
+          gh release view "$TAG" --json assets | jq -e '.assets | length == 2' >/dev/null
+          if [ "$draft" = true ]; then gh release edit "$TAG" --draft=false --prerelease --latest=false; fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" | jq -e '.draft == false' >/dev/null
+      - name: Verify anonymous downloads
+        run: |
+          set -euo pipefail
+          for pair in 'amd64 38fe1799fd8368ce7003e086240e560c933168450634df527e92b02c2c53936e' 'aarch64 582f778dfd61fde45c95b10bf7c4d20876b4f91e34efffc03397d0c04b4455f5'; do
+            read -r arch sha <<< "$pair"
+            name="Archivist-Server-0.10.0-qa.116-Home-Assistant-${arch}.zip"
+            url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name"
+            ok=false
+            for i in $(seq 1 12); do
+              if curl -fsSL --retry 2 -o "$RUNNER_TEMP/public.zip" "$url" && echo "$sha  $RUNNER_TEMP/public.zip" | sha256sum -c -; then ok=true; break; fi
+              sleep 5
+            done
+            test "$ok" = true
+          done
