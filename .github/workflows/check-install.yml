@@ -1,0 +1,29 @@
+name: Check public installer
+on:
+  workflow_dispatch:
+  push:
+    paths: ['archivist/**', 'checks/**', '.github/workflows/check-install.yml']
+  pull_request:
+    paths: ['archivist/**', 'checks/**', '.github/workflows/check-install.yml']
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and exercise public installation
+        env:
+          ADDON_ARCH: ${{ matrix.arch }}
+        run: bash checks/install-smoke.sh
