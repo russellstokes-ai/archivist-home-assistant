@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.120
+
+- Fixed database lock errors when identification, rescans and metadata updates run together. Rescanning a work already queued for identification also preserves the existing queue entry.
+- Scan library and Identify & populate show progress using real file and work counts. Returning to Manage restores the selected library and its active job.
+- Shelf, Library, Now, Atlas, Manage and Admin stay in the same places as you navigate. Management and administration tools appear inside their respective pages.
+
 ## 0.10.0-qa.119
 
 - Open Manage, choose **Scan library**, then **Identify & populate**. Works with confident identities or reliable file details appear in Library. Uncertain identities go to Review.
