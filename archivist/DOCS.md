@@ -4,9 +4,13 @@
 
 Add `https://github.com/russellstokes-ai/archivist-home-assistant` in **Settings → Apps → Install app → menu → Repositories**. Install **Archivist**, start it, and choose **Open Web UI**. The app requires Home Assistant with Supervisor and an amd64 or aarch64 host. It downloads the corresponding public runtime release and checks its SHA-256 against the included manifest. A GitHub login is not required. Installation requires internet access and the matching release files must be available.
 
+## Update an existing installation
+
+Open the installed **Archivist** entry in **Settings → Apps** and select **Update**. If the new version has not appeared yet, refresh the app store’s update list. An installation from this repository keeps its library, settings and access keys during the update.
+
 ## First run
 
-Open Archivist through Home Assistant. In **Settings → Server**, create an owner access key for direct or Android access. In **Settings → Library**, add folders from `/media` or `/share` and scan them. The database is stored under `/data`; the mapped media folders permit explicitly requested file operations.
+Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. In **Admin → Storage**, add library folders from `/media` or `/share`. Open **Manage → Archivist Assist**, choose a folder and run **Scan library**, then **Identify & populate**. Published books appear in **Library**. The database is stored under `/data`; the mapped media folders permit explicitly requested file operations.
 
 For Android, use the direct server address and an access key; the Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
