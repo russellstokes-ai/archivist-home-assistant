@@ -27,6 +27,24 @@ test -s "$scratch/anonymous-clone/repository.yaml"
 asset="Archivist-Server-${version}-Home-Assistant-${ADDON_ARCH}.zip"
 curl -fsSL "https://github.com/russellstokes-ai/archivist-home-assistant/releases/download/ha-server-${version}/${asset}" -o "$scratch/runtime.zip"
 printf '%s  %s\n' "$digest" "$scratch/runtime.zip" | sha256sum -c -
+python3 - "$scratch/runtime.zip" <<'PY'
+import struct
+import sys
+from pathlib import Path
+from zipfile import ZipFile
+
+with ZipFile(sys.argv[1]) as archive:
+    for name in ("icon.png", "logo.png"):
+        path = Path("archivist", name)
+        artwork = path.read_bytes()
+        if artwork[:8] != b"\x89PNG\r\n\x1a\n" or artwork[12:16] != b"IHDR":
+            raise SystemExit(f"{path} has an invalid PNG header")
+        width, height = struct.unpack(">II", artwork[16:24])
+        if not width or not height or (name == "icon.png" and width != height):
+            raise SystemExit(f"{path} has invalid dimensions {width}x{height}")
+        if artwork != archive.read(path.as_posix()):
+            raise SystemExit(f"{path} differs from the artwork in the release")
+PY
 unzip -p "$scratch/runtime.zip" archivist/archivist > "$scratch/expected-server"
 expected=$(sha256sum "$scratch/expected-server" | cut -d ' ' -f1)
 docker build --build-arg BUILD_VERSION="$version" --build-arg BUILD_ARCH="$ADDON_ARCH" -t "$image" archivist

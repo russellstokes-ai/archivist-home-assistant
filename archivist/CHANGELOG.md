@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.121
+
+- The Home Assistant store now includes Archivist’s icon and logo.
+- Owners can use **Add folder** from Library or Manage, including after a completed scan. The new folder is selected for scanning and population. Existing folders keep their books.
+- Audiobook cards use the selected recording’s cover. Ebook editions retain their book jackets. When a recording has no usable artwork, the card says so.
+
 ## 0.10.0-qa.120
 
 - Fixed database lock errors when identification, rescans and metadata updates run together. Rescanning a work already queued for identification also preserves the existing queue entry.

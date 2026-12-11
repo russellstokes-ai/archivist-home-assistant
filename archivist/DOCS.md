@@ -10,9 +10,11 @@ Open the installed **Archivist** entry in **Settings → Apps** and select **Upd
 
 ## First run
 
-Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. In **Admin → Storage**, add library folders from `/media` or `/share`. Open **Manage → Archivist Assist**, choose a folder and run **Scan library**, then **Identify & populate**. Published books appear in **Library**. The database is stored under `/data`; the mapped media folders permit explicitly requested file operations.
+Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. Open **Manage → Archivist Assist → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`; the mapped media folders permit explicitly requested file operations.
 
 For Android, use the direct server address and an access key; the Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
+
+For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
 ## Backups and updates
 
