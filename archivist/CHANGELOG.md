@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.119
+
+- Open Manage, choose **Scan library**, then **Identify & populate**. Works with confident identities or reliable file details appear in Library. Uncertain identities go to Review.
+- Shelf, Library, Now, Atlas, Manage and Admin have dedicated destinations. Now includes audiobook playback and access to ebook and comic readers.
+- Comic lookup uses available series, issue, year and publisher clues. Editors can preview bulk changes within their assigned libraries.
+
 ## 0.10.0-qa.118
 
 - Large libraries open faster, with the same publication and household visibility rules.
