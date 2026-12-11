@@ -2,12 +2,9 @@ name: Publish verified Home Assistant runtime
 on:
   push:
     branches: [runtime-delivery]
-  workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: publish-qa118-runtime
-  cancel-in-progress: false
+concurrency: archivist-public-runtime
 jobs:
   publish:
     if: github.repository == 'russellstokes-ai/archivist-home-assistant' && github.ref == 'refs/heads/runtime-delivery'
@@ -15,62 +12,47 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: ha-server-0.10.0-qa.118
-      RELEASE_ID: '477440042'
-      TARGET: d2cda396321bfc207d093e6b2b9e6105912ab8a9
+      GH_REPO: ${{ github.repository }}
+      TAG: ha-server-0.10.0-qa.119
+      TARGET: 18d67f570fc9a7b5af03190eba56176972162822
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Complete and verify the server release
-        shell: bash
-        run: |
-          set -euo pipefail
-          api="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
-          root="$RUNNER_TEMP/qa118"
-          mkdir -p "$root"
-          gh api "$api" > "$root/release.json"
-          jq -e --arg tag "$TAG" '.tag_name == $tag' "$root/release.json" >/dev/null
-          for arch in aarch64 amd64; do
-            name="Archivist-Server-0.10.0-qa.118-Home-Assistant-$arch.zip"
-            case "$arch" in
-              aarch64) digest=fcfa89e835eabb048cb882cbc3b618e926d8ea56b7a5d03646926184a4c20dd4 ;;
-              amd64) digest=b72f930569f1d4a1ee0892cc11449dcddf91bf264fbcc80b6cc888a5e39332f1 ;;
-            esac
-            gh api "$api/assets" > "$root/assets.json"
-            count=$(jq --arg n "$name" '[.[] | select(.name==$n)] | length' "$root/assets.json")
-            if [[ "$count" == 0 ]]; then
-              jq -e '.draft == true' "$root/release.json" >/dev/null
-              archive="archives/$name"
-              echo "$digest  $archive" | sha256sum -c -
-              unzip -tq "$archive"
-              curl --fail-with-body --silent --show-error --output "$root/upload.json" \
-                -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/zip' \
-                --data-binary "@$archive" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$name"
-              id=$(jq -er --arg n "$name" 'select(.state=="uploaded" and .name==$n) | .id' "$root/upload.json")
-            elif [[ "$count" == 1 ]]; then
-              id=$(jq -er --arg n "$name" '.[] | select(.name==$n and .state=="uploaded") | .id' "$root/assets.json")
-            else
-              exit 1
-            fi
-            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$root/$name"
-            echo "$digest  $root/$name" | sha256sum -c -
-            unzip -tq "$root/$name"
-          done
-          gh api "$api/assets" | jq -e 'length == 2' >/dev/null
-          if jq -e '.draft' "$root/release.json" >/dev/null; then
-            gh api --method PATCH "$api" -F draft=false -F prerelease=true -f make_latest=false \
-              -f target_commitish="$TARGET" -f name='Archivist Server QA118 for Home Assistant' \
-              -f body='Home Assistant server installers for ARM64 and Intel/AMD. QA118 adds comic issue review and faster large-library browsing.' \
-              --jq '.html_url'
-          fi
-      - name: Check anonymous downloads
+      - name: Verify the runtime archives and publish the release
         shell: bash
         run: |
           set -euo pipefail
           for arch in amd64 aarch64; do
-            name="Archivist-Server-0.10.0-qa.118-Home-Assistant-$arch.zip"
-            url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name"
-            curl -fsSL --retry 5 --retry-delay 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/public-$arch.zip"
-            cmp "$RUNNER_TEMP/qa118/$name" "$RUNNER_TEMP/public-$arch.zip"
+            case "$arch" in
+              amd64) digest=cb2af19872fb262769aad6201510446b6c775a8b2498a1fef55fa53fa4db6d18 ;;
+              aarch64) digest=9424d2213cdbe68a4967884c1dec2bd68808ca61ce62efd2492e300da725b852 ;;
+            esac
+            archive="archives/Archivist-Server-0.10.0-qa.119-Home-Assistant-$arch.zip"
+            echo "$digest  $archive" | sha256sum -c -
+            unzip -tq "$archive"
+            unzip -p "$archive" archivist/config.yaml | grep -Fx 'version: 0.10.0-qa.119'
+            unzip -p "$archive" archivist/config.yaml | grep -Fx "  - $arch"
+          done
+          if ! gh release view "$TAG" --json databaseId > /dev/null 2>&1; then
+            gh release create "$TAG" --draft --prerelease --target "$TARGET" --title 'Archivist Server QA119 for Home Assistant' --notes 'Update Archivist through its existing Home Assistant repository. In Manage, use Scan library and then Identify & populate. QA119 includes dedicated library management, administration and playback.'
+          fi
+          gh release view "$TAG" --json targetCommitish --jq .targetCommitish | grep -Fx "$TARGET"
+          release=$(gh release view "$TAG" --json databaseId --jq .databaseId)
+          for arch in amd64 aarch64; do
+            name="Archivist-Server-0.10.0-qa.119-Home-Assistant-$arch.zip"
+            if ! gh api "repos/$GH_REPO/releases/$release/assets" | jq -e --arg n "$name" 'any(.[]; .name==$n)' >/dev/null; then
+              gh release view "$TAG" --json isDraft --jq .isDraft | grep -Fx true
+              gh release upload "$TAG" "archives/$name"
+            fi
+            mkdir -p "$RUNNER_TEMP/verify-$arch"
+            gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/verify-$arch"
+            cmp "archives/$name" "$RUNNER_TEMP/verify-$arch/$name"
+          done
+          gh api "repos/$GH_REPO/releases/$release/assets" | jq -e 'length==2' >/dev/null
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          for arch in amd64 aarch64; do
+            name="Archivist-Server-0.10.0-qa.119-Home-Assistant-$arch.zip"
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/$GH_REPO/releases/download/$TAG/$name" -o "$RUNNER_TEMP/public-$arch.zip"
+            cmp "archives/$name" "$RUNNER_TEMP/public-$arch.zip"
           done
