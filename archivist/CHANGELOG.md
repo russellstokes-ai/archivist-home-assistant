@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0-qa.126
+
+- Start a new server from Shelf. Select a folder, scan it and choose when to identify the books.
+- Save confirmed details alongside files or in supported audiobook, ebook and comic formats. Existing folders remain database-only until an admin opts in.
+- Keep a confirmed match through Archivist’s own file updates and flag files that change independently.
+- Improve comic annual recognition and reuse verified series results across issues.
+- Explore a wider Atlas with statistics below the stars. See personal progress in **My stats** and server health in **Admin → Overview**.
+- Restore navigation icons on servers using the default security settings.
+
 ## 0.10.0-qa.125
 
 - Finish local checks even when online matching has to wait. The folder is available again while outstanding catalogue lookups continue.

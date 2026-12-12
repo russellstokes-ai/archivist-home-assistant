@@ -10,13 +10,29 @@ Open the installed **Archivist** entry in **Settings → Apps** and select **Upd
 
 ## First run
 
-Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. Open **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
+Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. New administrators can choose **Add folder** on Shelf. **Skip for now** dismisses setup permanently. You can always use **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
 
 For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
 For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
-## Updating from QA123 or QA124
+## Reading profiles
+
+Home Assistant ingress uses the shared administrator profile. For separate reading histories, create a profile for each reader in **Admin → Users & access** and sign in at the direct server address with that reader’s key. **My stats** is available on Shelf and in the profile menu. **Admin → Overview** shows library, discovery, storage and account totals.
+
+## Saving confirmed metadata
+
+In **Manage → Folders**, open **Save metadata** for the folder, choose a destination and select **Save setting**. Only an administrator can enable file changes. These choices apply to future admin confirmations and completed edits. Scanning, automatic suggestions and other users’ edits never request a write.
+
+- **Database only** is the default. The original files stay untouched.
+- **Also save beside files** writes a small companion, for example `Dune.m4b.archivist.json`. Keep it with the book when moving your library. Archivist checks the file contents before recovering confirmed details on a new server. Each audiobook track has its own companion.
+- **Embed when safe** also updates supported fields inside compatible MP3, M4A, M4B, EPUB and CBZ files. Filenames stay the same. Archivist stages and verifies the change, then saves a verified original in the same folder as `.archivist-<SHA256>.bak` before replacing the media. Allow space for two extra copies. Keep a separate backup of your library.
+
+Audio uses album and album artist for the book title and author. This preserves track titles, performers and chapters. Comic archives use ComicInfo.xml. EPUB uses the book’s package metadata. Archivist leaves ambiguous, protected or incompatible layouts alone. PDF, CBR, CBT, ZIP, OGG, FLAC and WAV use companions only. A companion preserves more fields than the embedded tags. A restored file can supply details without automatically verifying an online edition.
+
+Choose **Refresh status** to see completed, pending or failed files. **Companion only** means the original was left alone. For **out of date**, rescan and check the file before confirming again. For a failed save, check folder permissions, available space and any existing companion before using **Retry failed**. Read-only media retain the database edit. Switching destinations clears pending and failed requests. It does not undo completed changes.
+
+## Updating from an earlier version
 
 Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
 
@@ -24,7 +40,7 @@ When online matching is enabled, Assist checks valid ISBNs with Open Library and
 
 ## Explore and listen
 
-Atlas groups stars by genre. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
+Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
 
 ## Download a discovery report
 
