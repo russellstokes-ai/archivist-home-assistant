@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.124
+
+- Manage opens on Folders for owners and Needs review for assigned editors. Each folder has a direct link to Scan & identify and to its review queue.
+- Use Find match from Library or Needs review. Correct the search clues, compare results and confirm the right book or comic issue.
+- Keep your place when you go back. Search and confirmation respect library access. Confirming a match updates the catalogue and keeps your original files intact.
+
 ## 0.10.0-qa.123
 
 - Group multi-disc audiobooks more reliably and keep separate books and narrations apart. Manual groups take priority.

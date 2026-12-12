@@ -10,15 +10,15 @@ Open the installed **Archivist** entry in **Settings → Apps** and select **Upd
 
 ## First run
 
-Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. Open **Manage → Archivist Assist → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`; the mapped media folders permit explicitly requested file operations.
+Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. Open **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
 
-For Android, use the direct server address and an access key; the Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
+For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
 For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
-## Refresh a library after upgrading to QA123
+## Update from QA123
 
-Back up Archivist before updating. In **Manage**, choose a source, run **Scan library**, then **Identify & populate**. Repeat for each source. This refreshes existing file clues and retries earlier misses. Review any groups where the files give conflicting titles. Manual groups and confirmed choices take priority.
+Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
 
 When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
 
@@ -28,11 +28,16 @@ Atlas groups stars by genre. Large libraries show a selection of stars at first.
 
 ## Download a discovery report
 
-After scanning a folder, select it in **Manage → Archivist Assist** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
+After scanning a folder, open its **Scan & identify** page in **Manage → Folders** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
 
-## Review catalogue suggestions
+## Find a match
 
-In **Manage**, choose a library folder and open **Needs review** after **Identify & populate**. Select **Review work** to see candidates for that title. A saved suggestion appears immediately. With automatic lookup enabled, the server also searches when it needs more evidence. Choose the matching book or comic issue and confirm it. A comic issue family identifies the story’s issue while leaving the printing open. You can still review the file details and decide when to publish the work.
+Owners start in **Manage → Folders**. Open **Needs review** for one folder or use the **Needs review** tab for the whole queue. Editors start in their assigned review queue. Use **Bulk edit** for changes across books. Owners can check scan jobs in **Activity** and manage people, keys and backups in **Admin**.
+
+1. Choose **Find match** on a book in **Needs review** or **Library**. Readers cannot change matches.
+2. Choose a suggestion or correct the title and author. For comics, enter the series and issue number. Add a publisher if known.
+3. **Search catalogues** sends those clues to Open Library or the Grand Comics Database, even when automatic lookup is off. If the catalogue is busy, try again later.
+4. Choose **Select**, check the details, then **Confirm match**. The change is saved to the catalogue. Your media files stay unchanged. For an unpublished work, the owner still chooses when to publish it.
 
 ## Backups and updates
 
