@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0-qa.122
+
+- The reader and audiobook player keep the main navigation available. Use the back link to return to the page where you opened the title.
+- Owners can download a discovery report for one library folder, including its file metadata, groups, identification outcomes and saved catalogue suggestions.
+- Completed audiobooks restart from track one. A failed progress lookup no longer prevents playback. The server declares each audio format on playback and seek requests.
+- Open **Review work** in **Manage → Needs review** to see catalogue suggestions for the selected book, audiobook or comic. Previously saved suggestions appear in the list.
+- Comic lookups use the series and issue number. Publisher and year help distinguish runs. You can confirm an issue even when its exact printing is uncertain.
+- Comic reviews and background identification share cached lookups and the Grand Comics Database request allowance.
+
 ## 0.10.0-qa.121
 
 - The Home Assistant store now includes Archivist’s icon and logo.

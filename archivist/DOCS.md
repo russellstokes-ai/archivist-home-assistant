@@ -16,6 +16,14 @@ For Android, use the direct server address and an access key; the Home Assistant
 
 For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
+## Download a discovery report
+
+After scanning a folder, select it in **Manage → Archivist Assist** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
+
+## Review catalogue suggestions
+
+In **Manage**, choose a library folder and open **Needs review** after **Identify & populate**. Select **Review work** to see candidates for that title. A saved suggestion appears immediately. With automatic lookup enabled, the server also searches when it needs more evidence. Choose the matching book or comic issue and confirm it. A comic issue family identifies the story’s issue while leaving the printing open. You can still review the file details and decide when to publish the work.
+
 ## Backups and updates
 
 Keep backups of the app data and your original media separately. Before a QA upgrade, retain a recoverable backup and the prior app version. A rollback may require restoring matching pre-upgrade data along with the earlier runtime.
