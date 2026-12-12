@@ -16,6 +16,16 @@ For Android, use the direct server address and an access key; the Home Assistant
 
 For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
+## Refresh a library after upgrading to QA123
+
+Back up Archivist before updating. In **Manage**, choose a source, run **Scan library**, then **Identify & populate**. Repeat for each source. This refreshes existing file clues and retries earlier misses. Review any groups where the files give conflicting titles. Manual groups and confirmed choices take priority.
+
+When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
+
+## Explore and listen
+
+Atlas groups stars by genre. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
+
 ## Download a discovery report
 
 After scanning a folder, select it in **Manage → Archivist Assist** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.

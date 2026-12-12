@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0-qa.123
+
+- Group multi-disc audiobooks more reliably and keep separate books and narrations apart. Manual groups take priority.
+- Find comic issues from annuals, filenames and story labels. Reuse catalogue series results across issues and keep conflicting evidence in review.
+- Check ISBNs against Open Library and supplement compatible records through Inventaire. Fill in missing genres, publication years and artwork where evidence allows.
+- Show discovery progress and deferred lookups in reports. Keep confirmed comic publishers and issues together after a rescan.
+- Explore genre constellations in Atlas. Search, zoom or select a star to open a book.
+- Choose tracks, embedded chapters and playback speed in the audiobook player. Skip forward or back 15 seconds.
+
 ## 0.10.0-qa.122
 
 - The reader and audiobook player keep the main navigation available. Use the back link to return to the page where you opened the title.

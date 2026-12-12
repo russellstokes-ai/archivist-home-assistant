@@ -1,7 +1,7 @@
 name: Archivist
 slug: archivist
 description: Private library server for books, audiobooks and comics.
-version: 0.10.0-qa.122
+version: 0.10.0-qa.123
 url: https://github.com/russellstokes-ai/archivist-home-assistant
 arch:
   - aarch64
