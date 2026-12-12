@@ -16,7 +16,7 @@ For Android, use the direct server address and an access key. The Home Assistant
 
 For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
 
-## Update from QA123
+## Updating from QA123 or QA124
 
 Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
 
@@ -29,6 +29,12 @@ Atlas groups stars by genre. Large libraries show a selection of stars at first.
 ## Download a discovery report
 
 After scanning a folder, open its **Scan & identify** page in **Manage → Folders** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
+
+## When a catalogue is busy
+
+The progress bar counts local checks. After **Local checks complete**, you can use the folder again. The online counts show which books are still queued or waiting for another attempt. They are excluded from catalogue matches. When the comic catalogue has a request limit, Archivist shows the next opportunity to resume in your local time. It continues to check any available cached results.
+
+Leave the server running for background lookups. They can take much longer than the local checks. A second scan is unnecessary unless your files have changed. To choose a match yourself, open **Needs review**. Manual comic lookups share the catalogue request limit.
 
 ## Find a match
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.125
+
+- Finish local checks even when online matching has to wait. The folder is available again while outstanding catalogue lookups continue.
+- Show how many works still need online lookup, how many will retry and when a comic catalogue pause can end.
+- Keep using cached comic results during pauses and recover interrupted book lookups.
+- Recover progress updates after a stalled browser request.
+
 ## 0.10.0-qa.124
 
 - Manage opens on Folders for owners and Needs review for assigned editors. Each folder has a direct link to Scan & identify and to its review queue.
