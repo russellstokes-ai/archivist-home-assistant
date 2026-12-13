@@ -52,11 +52,9 @@ Only corroborated identities can publish through these checks. They count under 
 
 Open **Needs review** and choose **Find match** to inspect an uncertain work. Where available, **Use file clues** helps fill in a search. A filename or a cover alone cannot confirm an identity.
 
-## Checked repairs
+## Scanning after repairs
 
-For a checked repair package, back up Archivist first. As the server owner open **Manage → Folders → Scan & identify → Import checked repairs**. Select the private JSON repair file. It can include several folders. Only load files from a trusted source. A discovery report or CSV is not an import file.
-
-Preview checks the current records, file sizes and timestamps. Changed, missing or locked entries are skipped. **Approve & publish** applies the displayed selection in one transaction. If anything changes before approval, preview again. This action edits the library database only. It does not rewrite, merge or move media. A recording retains its individual track titles. Restore the preceding backup if you need to reverse a completed import.
+Finish all file changes before scanning. The server verifies new and changed Archivist companion files against the full media contents. This can take longer on network storage. Leave the folder connected while it runs. Later scans reuse unchanged file details.
 
 ## Download a discovery report
 

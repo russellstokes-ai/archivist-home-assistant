@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.138
+
+- Scan library skips unchanged file records and avoids unnecessary checks for missing metadata files on network shares.
+- Scan progress shows when the server verifies larger files, saves the library, groups books and prepares identification.
+- The first scan after a file repair still verifies each new companion against the media. Later scans reuse unchanged results.
+- Removed the Import checked repairs button. Existing metadata and companion files still work.
+
 ## 0.10.0-qa.137
 
 - Large libraries stay more responsive during identification. Interrupted scans protect existing records when a folder cannot be read.
