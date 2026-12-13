@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.137
+
+- Large libraries stay more responsive during identification. Interrupted scans protect existing records when a folder cannot be read.
+- Improved recovery from interrupted metadata saves, duplicate jobs and late catalogue results.
+- Improved navigation, narrow screens and error recovery in Manage, Library, Atlas and the reader.
+- Restoring a database backup now signs out saved sessions. Your profile keys still work.
+
 ## 0.10.0-qa.136
 
 - Identify & populate now checks file clues, saved comic matches and verified books automatically, including late catalogue results.

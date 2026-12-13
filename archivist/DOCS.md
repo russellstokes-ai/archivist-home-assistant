@@ -6,9 +6,11 @@ Add `https://github.com/russellstokes-ai/archivist-home-assistant` in **Settings
 
 ## Update an existing installation
 
-Open the installed **Archivist** entry in **Settings → Apps** and select **Update**. If the new version has not appeared yet, refresh the app store’s update list. An installation from this repository keeps its library, settings and access keys during the update.
+Finish any file repairs and back up the app and media first. Open the installed **Archivist** entry in **Settings → Apps** and select **Update**. If the new version has not appeared yet, refresh the app store’s update list. An installation from this repository keeps its library, settings and access keys during the update.
 
 ## First run
+
+Automatic online matching is on by default. It can send titles, creators, series, issue numbers and identifiers to catalogue services. Cover requests can also reveal reading choices. For local matching, switch off `auto_identify` and restart before adding folders. Manual catalogue searches still go online.
 
 Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. New administrators can choose **Add folder** on Shelf. **Skip for now** dismisses setup permanently. You can always use **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
 
@@ -105,3 +107,7 @@ Owners start in **Manage → Folders**. Open **Needs review** for one folder or 
 ## Backups and updates
 
 Keep backups of the app data and your original media separately. Before a QA upgrade, retain a recoverable backup and the prior app version. A rollback may require restoring matching pre-upgrade data along with the earlier runtime.
+
+After restoring a database, sign in again. Check profile keys, permissions and catalogue connections before reopening access. Reapply any revocations made since the backup.
+
+Keep database exports private. They include file paths, account details and reading history. Catalogue keys are stored separately and may be included in a full Home Assistant backup.
