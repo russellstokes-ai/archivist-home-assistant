@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 585194b574d5ce70dcfd8b2fe4bed861fd7d255b
+          ref: f70c37f583da902573b56832729a6e94519b93b9
           persist-credentials: false
       - name: Exercise the same installer that Home Assistant will receive
         env:
