@@ -19,13 +19,21 @@ version=$(jq -er '.version' archivist/runtime-manifest.json)
 digest=$(jq -er --arg arch "$ADDON_ARCH" '.sha256[$arch] | select(test("^[0-9a-f]{64}$"))' archivist/runtime-manifest.json)
 test "$(sed -n 's/^version: *//p' archivist/config.yaml)" = "$version"
 ! grep -q '^image:' archivist/config.yaml
-curl -fsSL https://api.github.com/repos/russellstokes-ai/archivist-home-assistant | jq -e '.private == false' >/dev/null
+# GitHub-hosted runners share the anonymous REST API quota. The event
+# carries the repository visibility. Still clone and download without auth.
+if [[ -n ${GITHUB_EVENT_PATH:-} ]]; then
+  jq -e '.repository.full_name == "russellstokes-ai/archivist-home-assistant" and .repository.private == false' "$GITHUB_EVENT_PATH" >/dev/null
+else
+  curl -fsSL https://api.github.com/repos/russellstokes-ai/archivist-home-assistant | jq -e '.private == false' >/dev/null
+fi
+echo 'Checking anonymous Home Assistant repository clone'
 GIT_TERMINAL_PROMPT=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
   git -c credential.helper= clone --quiet --recursive --depth=1 --shallow-submodules \
   https://github.com/russellstokes-ai/archivist-home-assistant "$scratch/anonymous-clone"
 test -s "$scratch/anonymous-clone/repository.yaml"
 asset="Archivist-Server-${version}-Home-Assistant-${ADDON_ARCH}.zip"
-curl -fsSL "https://github.com/russellstokes-ai/archivist-home-assistant/releases/download/ha-server-${version}/${asset}" -o "$scratch/runtime.zip"
+echo "Checking anonymous download for $ADDON_ARCH"
+curl -fsSL --retry 3 --retry-delay 3 "https://github.com/russellstokes-ai/archivist-home-assistant/releases/download/ha-server-${version}/${asset}" -o "$scratch/runtime.zip"
 printf '%s  %s\n' "$digest" "$scratch/runtime.zip" | sha256sum -c -
 python3 - "$scratch/runtime.zip" <<'PY'
 import struct
