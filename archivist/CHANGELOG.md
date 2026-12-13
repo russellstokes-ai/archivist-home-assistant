@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.130
+
+- Connect Grand Comics Database with a one-time sign-in over HTTPS or paste a token. Existing connections keep working.
+- Connect ISBNLab to check unresolved books and recordings by ISBN or ASIN during Identify & populate.
+- Search for a comic with a personal Metron token, or paste a book DOI in Find match to use Crossref. Both searches require you to choose the result.
+- Manage connections under **Admin → Catalogue connections**. Editors can connect Metron under **Manage → Catalogues**.
+
 ## 0.10.0-qa.129
 
 - Under **Admin → Catalogue connections**, test, replace or remove a Grand Comics Database token. Check the server’s shared request allowance and when a pause ends. Anonymous access remains available.

@@ -56,13 +56,16 @@ Select up to 100 issues in one list. Set the reading volume, check the preview a
 
 ## Catalogue connections
 
-Open **Admin → Catalogue connections** as the server owner. The four included sources work automatically. Grand Comics Database (GCD) also works anonymously. A dedicated token increases Archivist’s shared allowance from 30 to 80 requests in any rolling hour. One request can cover multiple issues. GCD limits apply across clients. A server pause can last longer than the local allowance suggests.
+Open **Admin → Catalogue connections** as the owner. The top section manages optional connections. The lower section lists sources that work without a key. The server checks each new token before saving it. A failed check keeps the previous token.
 
-1. Sign in to [Grand Comics Database](https://www.comics.org/) and follow [GCD’s token instructions](https://github.com/GrandComicsDatabase/gcd-django/wiki/API#v2-authentication). Request the token directly from GCD. Keep the password and token private.
-2. Open Archivist through Home Assistant. Paste only the token and choose **Test & save**. The test uses a fixed series query and counts as one request. A failed test leaves the existing key in place.
-3. Use **Replace token** or **Remove** to change access. No restart is needed. A running lookup may finish. Changing keys does not reset request history or provider pauses.
+- **Grand Comics Database** works anonymously. Choose **Connect** on a secure HTTPS connection to sign in with your GCD account. Archivist sends the credentials to GCD once and stores only the token. If sign-in is unavailable, use [a GCD token](https://github.com/GrandComicsDatabase/gcd-django/wiki/API#v2-authentication). The local allowance increases from 30 to 80 requests per rolling hour. [GCD limits](https://github.com/GrandComicsDatabase/gcd-django/wiki/API#v2-rate-limits) still apply across clients. Verification uses one request.
+- **ISBNLab** accepts [your server's own token](https://www.isbnlab.com/register). Run **Identify & populate** to retry unresolved books and recordings with identifiers. If the usual lookups find no reliable match, the server can send the ISBN or ASIN to ISBNLab. It checks the identifier, title and available author against the response. It skips conflicting identifiers. [ISBNLab terms](https://www.isbnlab.com/terms-of-use) apply to your library.
+- **Metron** uses [your personal API token](https://metron.cloud/accounts/tokens/). Editors use **Manage → Catalogues**. Search for a series and issue in **Find match**. Each editor supplies their own token. Background jobs never use it.
+- **Crossref** needs no key. Paste a complete book DOI into **Find match → Title or DOI**. The DOI goes to Crossref. Check the linked record before confirming.
 
-The saved token lives in a separate private file in the server data directory. Archivist database exports omit it. Protect full Home Assistant backups as sensitive. If you set the optional `gcd_api_token` in Home Assistant configuration or provide an external token file, that configuration takes precedence and the web controls are read-only. Update it there and restart. Clearing an external setting restores any earlier token saved through Archivist.
+Comic metadata may be adapted from [Grand Comics Database](https://www.comics.org/) or [Metron](https://metron.cloud/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep attribution and the same licence when sharing adapted data. The licence does not grant cover artwork rights.
+
+Use HTTPS when connecting accounts. Choose **Replace** or **Remove** to change a connection. Running requests may finish and existing provider pauses stay in effect. Credentials live in separate private server files. Database exports omit these files. Protect Home Assistant backups. A GCD token in the Home Assistant configuration or an external token file takes precedence. Change that token there and restart. Clearing it restores any earlier GCD token saved through Archivist.
 
 ### Reading the comic queue
 
@@ -80,7 +83,7 @@ Owners start in **Manage → Folders**. Open **Needs review** for one folder or 
 
 1. Choose **Find match** on a book in **Needs review** or **Library**. Readers cannot change matches.
 2. Choose a suggestion or correct the title and author. For comics, enter the series and issue number. Add a publisher if known.
-3. **Search catalogues** sends those clues to Open Library or the Grand Comics Database, even when automatic lookup is off. If the catalogue is busy, try again later.
+3. **Search catalogues** uses Open Library for titles, Crossref for book DOIs and GCD for comics. If you connect Metron, comic searches also use your account. Manual searches work even when automatic lookup is off.
 4. Choose **Select**, check the details, then **Confirm match**. The change is saved to the catalogue. Your media files stay unchanged. For an unpublished work, the owner still chooses when to publish it.
 
 ## Backups and updates
