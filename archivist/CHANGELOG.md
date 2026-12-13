@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.133
+
+- **Before upgrading** — Automatic identification now uses the existing server owner’s Metron connection. To opt out, disconnect Metron or turn off automatic identification before updating. Editors’ personal tokens remain manual.
+- Metron checks eligible unresolved issues in libraries that already ran Identify & populate, including during a GCD pause. No rescan needed. Progress shows each catalogue separately.
+- Preserve confirmed issues, manual edits, locks and saved review choices. Keep uncertain issues available for review.
+
 ## 0.10.0-qa.132
 
 - Reserve one anonymous request for GCD sign-in so comic discovery cannot take the last slot. When GCD pauses sign-in, Connect shows the time and opens the form when it becomes available.
