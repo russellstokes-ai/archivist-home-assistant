@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0-qa.132
+
+- Reserve one anonymous request for GCD sign-in so comic discovery cannot take the last slot. When GCD pauses sign-in, Connect shows the time and opens the form when it becomes available.
+- Save issued tokens straight away. Pasted tokens still get checked. Existing tokens, request history and library data stay in place.
+
 ## 0.10.0-qa.131
 
 - Sign in to Grand Comics Database from **Admin → Catalogue connections → Connect** inside Home Assistant, including on a trusted local HTTP connection. The token option remains available.
