@@ -13,8 +13,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: ha-server-0.10.0-qa.129
-      TARGET: 896dedd39de06772c345ccd9741c21aca7cdf0c5
+      TAG: ha-server-0.10.0-qa.130
+      TARGET: 88fa421d106ef46b57e2cccf171ecafd94dae2da
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,16 +26,16 @@ jobs:
         run: |
           set -euo pipefail
           for arch in amd64 aarch64; do
-            base="archives/Archivist-Server-0.10.0-qa.126-Home-Assistant-$arch.zip"
-            gh release download ha-server-0.10.0-qa.126 --pattern "$(basename "$base")" --dir archives
-            patch="archives/qa129-$arch.bsdiff"
+            base="archives/Archivist-Server-0.10.0-qa.129-Home-Assistant-$arch.zip"
+            gh release download ha-server-0.10.0-qa.129 --pattern "$(basename "$base")" --dir archives
+            patch="archives/qa130-$arch.bsdiff"
             case "$arch" in
-              amd64) prior=5b42c4ab7ac14122d7df543526a717abcc71c25731fbe6dff7f7fb0494ea94b3; delta=98744cb6741ce430f3af29cd8f232ed0da44b44ab8913d89f6f5ba1bd76bb561 ;;
-              aarch64) prior=c4bfc0e48273714e70447124d352e2e78aa34affd3c235ac664ed4c4b3b313f1; delta=18ce11d007958eeb1e00d24b4ac5c845da474e40cfcee9959866624dbb454258 ;;
+              amd64) prior=7325a24f58dad79aaba42beb0d394f374a0d92b3573880f8df0a673b2f1967c4; delta=5dae318d8d500c584f6d8fc3463896890d2971180edb54ccb7f0438bf4df9a18 ;;
+              aarch64) prior=6e3e361cf28c971b389c3f12bd99451eaff1b3d1e82760886ecc60bcca6da4dd; delta=bae5adbc9edd86a2da39f9a66cab987efe78403863a3fe2d35ee18e6667f3e86 ;;
             esac
             echo "$prior  $base" | sha256sum -c -
             echo "$delta  $patch" | sha256sum -c -
-            python3 checks/runtime-delta.py apply "$base" "$patch" "archives/Archivist-Server-0.10.0-qa.129-Home-Assistant-$arch.zip"
+            python3 checks/runtime-delta.py apply "$base" "$patch" "archives/Archivist-Server-0.10.0-qa.130-Home-Assistant-$arch.zip"
           done
       - name: Verify the runtime archives and publish the release
         shell: bash
@@ -43,22 +43,22 @@ jobs:
           set -euo pipefail
           for arch in amd64 aarch64; do
             case "$arch" in
-              amd64) digest=7325a24f58dad79aaba42beb0d394f374a0d92b3573880f8df0a673b2f1967c4 ;;
-              aarch64) digest=6e3e361cf28c971b389c3f12bd99451eaff1b3d1e82760886ecc60bcca6da4dd ;;
+              amd64) digest=dc54beda6598a28b17dfdec2c7f2fb385389dfed90de01cf3babb14f7429183e ;;
+              aarch64) digest=0706c79e035fa1dad5bba20ed2b556c8c0c119efea0383dee5453f2885e51c18 ;;
             esac
-            archive="archives/Archivist-Server-0.10.0-qa.129-Home-Assistant-$arch.zip"
+            archive="archives/Archivist-Server-0.10.0-qa.130-Home-Assistant-$arch.zip"
             echo "$digest  $archive" | sha256sum -c -
             unzip -tq "$archive"
-            unzip -p "$archive" archivist/config.yaml | grep -Fx 'version: 0.10.0-qa.129'
+            unzip -p "$archive" archivist/config.yaml | grep -Fx 'version: 0.10.0-qa.130'
             unzip -p "$archive" archivist/config.yaml | grep -Fx "  - $arch"
           done
           if ! gh release view "$TAG" --json databaseId > /dev/null 2>&1; then
-            gh release create "$TAG" --draft --prerelease --target "$TARGET" --title 'Archivist Server QA129 for Home Assistant' --notes 'Update Archivist through the existing Home Assistant repository. Back up before updating. Use Admin → Catalogue connections for GCD access and request status. Manage → Bulk edit → Comic volumes lets you preview and correct reading volumes. This update also improves comic lookup reuse, audiobook grouping and the review queue.'
+            gh release create "$TAG" --draft --prerelease --target "$TARGET" --title 'Archivist Server QA130 for Home Assistant' --notes 'Back up before updating. Open Admin → Catalogue connections for optional GCD sign-in over HTTPS, ISBNLab identifier checks and personal Metron tokens. Editors can connect their own Metron accounts under Manage → Catalogues. Find match also accepts book DOIs through Crossref.'
           fi
           gh release view "$TAG" --json targetCommitish --jq .targetCommitish | grep -Fx "$TARGET"
           release=$(gh release view "$TAG" --json databaseId --jq .databaseId)
           for arch in amd64 aarch64; do
-            name="Archivist-Server-0.10.0-qa.129-Home-Assistant-$arch.zip"
+            name="Archivist-Server-0.10.0-qa.130-Home-Assistant-$arch.zip"
             if ! gh api "repos/$GH_REPO/releases/$release/assets" | jq -e --arg n "$name" 'any(.[]; .name==$n)' >/dev/null; then
               gh release view "$TAG" --json isDraft --jq .isDraft | grep -Fx true
               gh release upload "$TAG" "archives/$name"
@@ -70,13 +70,13 @@ jobs:
           gh api "repos/$GH_REPO/releases/$release/assets" | jq -e 'length==2' >/dev/null
           gh release edit "$TAG" --draft=false --prerelease --latest=false
           for arch in amd64 aarch64; do
-            name="Archivist-Server-0.10.0-qa.129-Home-Assistant-$arch.zip"
+            name="Archivist-Server-0.10.0-qa.130-Home-Assistant-$arch.zip"
             curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/$GH_REPO/releases/download/$TAG/$name" -o "$RUNNER_TEMP/public-$arch.zip"
             cmp "archives/$name" "$RUNNER_TEMP/public-$arch.zip"
           done
 
   install:
-    name: Check public QA129 installer (${{ matrix.arch }})
+    name: Check public QA130 installer (${{ matrix.arch }})
     needs: publish
     permissions:
       contents: read
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 896dedd39de06772c345ccd9741c21aca7cdf0c5
+          ref: 88fa421d106ef46b57e2cccf171ecafd94dae2da
           persist-credentials: false
       - name: Exercise the same installer that Home Assistant will receive
         env:
