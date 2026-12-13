@@ -101,6 +101,16 @@ def check(origin,source,state_out=None,ingress_network=None,ingress_container=No
     session=body["token"]
     status,identity=request(origin,"/api/me",bearer=session)
     assert status==200 and identity.get("owner") is True and identity.get("role")=="admin",(status,identity)
+    # These checks use no credentials and must never contact a live catalogue.
+    catalogue_path="/api/admin/catalogues"
+    assert request(origin,catalogue_path)[0]==401
+    status,connections=request(origin,catalogue_path,bearer=session)
+    assert status==200 and "providers" in connections
+    gcd=next(item for item in connections["providers"] if item["id"]=="gcd")
+    assert gcd["status"]=="anonymous" and not gcd["configured"] and gcd["limit"]==30
+    assert not ({"token","key","secret"} & gcd.keys())
+    assert request(origin,catalogue_path,"POST",{"id":"gcd","action":"remove"},bearer=session)[0]==403
+    assert request(origin,catalogue_path,"POST",{"id":"gcd","action":"save","key":"bad key"},bearer=session,action=True)[0]==422
     status,sources=request(origin,"/api/sources",bearer=session)
     assert status==200 and isinstance(sources,list) and len(sources)==0,(status,sources)
 

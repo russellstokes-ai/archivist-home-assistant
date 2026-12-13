@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.129
+
+- Under **Admin → Catalogue connections**, test, replace or remove a Grand Comics Database token. Check the server’s shared request allowance and when a pause ends. Anonymous access remains available.
+- Under **Manage → Bulk edit → Comic volumes**, preview changes to up to 100 issues. Review numbering gaps and duplicates or reset an assignment without renaming files.
+- Reuse catalogue pages across related comic issues. Keep distinct series runs apart, handle more specials and issue labels, and let pending retries share the queue.
+- Improve multipart audiobook grouping and distinguish separate stories in one folder. Confirmed identities leave the review queue. Check publication holds separately.
+
 ## 0.10.0-qa.126
 
 - Start a new server from Shelf. Select a folder, scan it and choose when to identify the books.

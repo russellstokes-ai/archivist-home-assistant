@@ -1,7 +1,7 @@
 name: Archivist
 slug: archivist
 description: Private library server for books, audiobooks and comics.
-version: 0.10.0-qa.126
+version: 0.10.0-qa.129
 url: https://github.com/russellstokes-ai/archivist-home-assistant
 arch:
   - aarch64
@@ -13,6 +13,7 @@ ingress: true
 ingress_port: 5056
 environment:
   ARCHIVIST_HA_INGRESS_SETUP: "1"
+  ARCHIVIST_GCD_OPTIONS_FILE: /data/options.json
 panel_icon: mdi:bookshelf
 watchdog: http://[HOST]:[PORT:5056]/healthz
 ports:
@@ -40,6 +41,7 @@ schema:
   listen: str
   allow_lan: bool
   auto_identify: bool
+  gcd_api_token: password?
   remote_https: bool
   remote_listen: str
   certfile: str

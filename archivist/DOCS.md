@@ -46,6 +46,28 @@ Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown b
 
 After scanning a folder, open its **Scan & identify** page in **Manage → Folders** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
 
+## Manage comic volumes
+
+In **Manage → Bulk edit → Comic volumes**, choose a library folder and search for a series. Owners can also open Comic volumes from the folder details. Editors see only libraries they can edit.
+
+Each list covers one folder, series, reading volume and known series start year. It includes available single-issue comics and recognised comic PDFs with whole issue numbers. **Unassigned** means there is no clear volume. Gaps refer to numbers between the issues on hand. The list omits jumps over 100 and flags truncated results. Two copies with one number may be different printings.
+
+Select up to 100 issues in one list. Set the reading volume, check the preview and apply. To reverse a correction, choose **Reset to inferred**. These changes stay in the server database across rescans. Files, issue numbers, catalogue decisions and publication status stay as they were.
+
+## Catalogue connections
+
+Open **Admin → Catalogue connections** as the server owner. The four included sources work automatically. Grand Comics Database (GCD) also works anonymously. A dedicated token increases Archivist’s shared allowance from 30 to 80 requests in any rolling hour. One request can cover multiple issues. GCD limits apply across clients. A server pause can last longer than the local allowance suggests.
+
+1. Sign in to [Grand Comics Database](https://www.comics.org/) and follow [GCD’s token instructions](https://github.com/GrandComicsDatabase/gcd-django/wiki/API#v2-authentication). Request the token directly from GCD. Keep the password and token private.
+2. Open Archivist through Home Assistant. Paste only the token and choose **Test & save**. The test uses a fixed series query and counts as one request. A failed test leaves the existing key in place.
+3. Use **Replace token** or **Remove** to change access. No restart is needed. A running lookup may finish. Changing keys does not reset request history or provider pauses.
+
+The saved token lives in a separate private file in the server data directory. Archivist database exports omit it. Protect full Home Assistant backups as sensitive. If you set the optional `gcd_api_token` in Home Assistant configuration or provide an external token file, that configuration takes precedence and the web controls are read-only. Update it there and restart. Clearing an external setting restores any earlier token saved through Archivist.
+
+### Reading the comic queue
+
+The discovery report includes eligible lookups for the selected source, overdue retries and the oldest due time. Other fields describe the server's shared request budget, any provider pause, and worker activity since startup. A retry can be due while the catalogue is paused. The server continues to use cached evidence. A broad search may need a more specific series, year or publisher.
+
 ## When a catalogue is busy
 
 The progress bar counts local checks. After **Local checks complete**, you can use the folder again. The online counts show which books are still queued or waiting for another attempt. They are excluded from catalogue matches. When the comic catalogue has a request limit, Archivist shows the next opportunity to resume in your local time. It continues to check any available cached results.
