@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0-qa.131
+
+- Sign in to Grand Comics Database from **Admin → Catalogue connections → Connect** inside Home Assistant, including on a trusted local HTTP connection. The token option remains available.
+- Existing tokens, catalogue quotas and library data stay in place.
+
 ## 0.10.0-qa.130
 
 - Connect Grand Comics Database with a one-time sign-in over HTTPS or paste a token. Existing connections keep working.
