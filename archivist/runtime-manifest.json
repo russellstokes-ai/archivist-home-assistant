@@ -1,7 +1,7 @@
 {
-  "version": "0.10.0-qa.133",
+  "version": "0.10.0-qa.134",
   "sha256": {
-    "amd64": "8ac72deef409a016f93330420ec6560ca411c86186ba84a8c69b2ea616120238",
-    "aarch64": "1424bacd3aef8e2dfe3eabf728de3bcd613c424d786a71f6e91ae4de20d51728"
+    "amd64": "ac620326f11a51e9663b3a71a43eb9a93d22c3a5b441b556517cf60cd1945706",
+    "aarch64": "2a62c0e96ed1a6f5cc2e3f7c72744d757fb410a580a70100f9a2ab17ec0dd5a9"
   }
 }

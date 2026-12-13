@@ -42,6 +42,14 @@ When online matching is enabled, Assist checks valid ISBNs with Open Library and
 
 Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
 
+## Deep Search
+
+Open **Manage → Archivist Assist**, select the folder, then choose **Deep Search** after **Identify & populate** completes its local checks. Catalogue searches can continue. A new scan requires a new Identify & populate run.
+
+The owner can review local suggestions by group, select individual works or the whole group, then choose **Preview selected → Confirm & publish**. This makes the selected works available to readers with access to that library. Files stay in place and unchanged. Story references stay separate from issue numbers. These are local confirmations, separate from verified catalogue matches. Use **Find match** on any suggestion or under **Still unresolved** for an individual online search.
+
+Deep Search skips pending searches, saved decisions, manually grouped works and protected records. If a record changes, refresh the preview. The first pass checks saved details across the folder. For extra title and ISBN clues, each pass also opens up to eight eligible files locally, with a six-second budget. Choose **Search again** for another batch. Checks use the first pages of PDFs and EPUBs and selected covers, with English OCR where possible. Files above 128 MiB receive the saved-detail checks only. Restarting the server clears temporary reading results.
+
 ## Download a discovery report
 
 After scanning a folder, open its **Scan & identify** page in **Manage → Folders** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.

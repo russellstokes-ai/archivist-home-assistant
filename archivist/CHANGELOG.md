@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.134
+
+- Added optional Deep Search after Identify & populate. Preview related stories, issues, volumes, books and recordings together, or use Find match for an individual work.
+- Only the owner can confirm and publish a selection. Queued searches continue. Deep Search leaves media files unchanged.
+- Added local cover reading and opening-page checks for eligible documents. The installer now includes Poppler and English Tesseract data.
+
 ## 0.10.0-qa.133
 
 - **Before upgrading** — Automatic identification now uses the existing server owner’s Metron connection. To opt out, disconnect Metron or turn off automatic identification before updating. Editors’ personal tokens remain manual.
