@@ -34,7 +34,7 @@ Choose **Refresh status** to see completed, pending or failed files. **Companion
 
 ## Updating from an earlier version
 
-Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
+Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For previously scanned folders, choose **Identify & populate** to use the new automatic checks. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
 
 When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
 
@@ -42,13 +42,19 @@ When online matching is enabled, Assist checks valid ISBNs with Open Library and
 
 Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
 
-## Deep Search
+## Automatic file checks
 
-Open **Manage → Archivist Assist**, select the folder, then choose **Deep Search** after **Identify & populate** completes its local checks. Catalogue searches can continue. A new scan requires a new Identify & populate run.
+Choose **Scan library**, then **Identify & populate**. You can leave the page. The server checks saved catalogue evidence and looks for matching verified books in the same folder. For eligible documents up to 128 MiB it also checks local titles and ISBNs in batches, using available text or cover readers. Catalogue results can trigger another check automatically.
 
-The owner can review local suggestions by group, select individual works or the whole group, then choose **Preview selected → Confirm & publish**. This makes the selected works available to readers with access to that library. Files stay in place and unchanged. Story references stay separate from issue numbers. These are local confirmations, separate from verified catalogue matches. Use **Find match** on any suggestion or under **Still unresolved** for an individual online search.
+Only corroborated identities can publish through these checks. They count under **Identified from files**. This step preserves manual choices, locked fields and audio track titles. It never moves or writes media.
 
-Deep Search skips pending searches, saved decisions, manually grouped works and protected records. If a record changes, refresh the preview. The first pass checks saved details across the folder. For extra title and ISBN clues, each pass also opens up to eight eligible files locally, with a six-second budget. Choose **Search again** for another batch. Checks use the first pages of PDFs and EPUBs and selected covers, with English OCR where possible. Files above 128 MiB receive the saved-detail checks only. Restarting the server clears temporary reading results.
+Open **Needs review** and choose **Find match** to inspect an uncertain work. Where available, **Use file clues** helps fill in a search. A filename or a cover alone cannot confirm an identity.
+
+## Checked repairs
+
+For a checked repair package, back up Archivist first. As the server owner open **Manage → Folders → Scan & identify → Import checked repairs**. Select the private JSON repair file. It can include several folders. Only load files from a trusted source. A discovery report or CSV is not an import file.
+
+Preview checks the current records, file sizes and timestamps. Changed, missing or locked entries are skipped. **Approve & publish** applies the displayed selection in one transaction. If anything changes before approval, preview again. This action edits the library database only. It does not rewrite, merge or move media. A recording retains its individual track titles. Restore the preceding backup if you need to reverse a completed import.
 
 ## Download a discovery report
 

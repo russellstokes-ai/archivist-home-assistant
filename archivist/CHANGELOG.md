@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.136
+
+- Identify & populate now checks file clues, saved comic matches and verified books automatically, including late catalogue results.
+- Find match can use extra clues for uncertain works. The separate Deep Search step has been removed.
+- Owners can preview and import a checked repair package separately.
+
 ## 0.10.0-qa.134
 
 - Added optional Deep Search after Identify & populate. Preview related stories, issues, volumes, books and recordings together, or use Find match for an individual work.
