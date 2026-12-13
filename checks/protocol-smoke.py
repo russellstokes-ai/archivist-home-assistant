@@ -107,7 +107,10 @@ def check(origin,source,state_out=None,ingress_network=None,ingress_container=No
     status,connections=request(origin,catalogue_path,bearer=session)
     assert status==200 and "providers" in connections
     gcd=next(item for item in connections["providers"] if item["id"]=="gcd")
-    assert gcd["status"]=="anonymous" and not gcd["configured"] and gcd["limit"]==30
+    # The thirtieth anonymous request belongs to account sign-in.
+    assert gcd["status"]=="anonymous" and not gcd["configured"]
+    assert gcd["limit"]==29 and gcd["used"]==0 and gcd["resumeUnix"]==0
+    assert gcd.get("signInResumeUnix",0)==0 and connections["serverUnix"]>0
     assert not ({"token","key","secret"} & gcd.keys())
     assert request(origin,catalogue_path,"POST",{"id":"gcd","action":"remove"},bearer=session)[0]==403
     assert request(origin,catalogue_path,"POST",{"id":"gcd","action":"save","key":"bad key"},bearer=session,action=True)[0]==422
