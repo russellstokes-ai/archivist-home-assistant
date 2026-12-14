@@ -54,7 +54,7 @@ Open **Needs review** and choose **Find match** to inspect an uncertain work. Wh
 
 ## Scanning after repairs
 
-Finish file changes before scanning. The server checks saved Archivist metadata against the full contents of the media file. For new files of 1 MiB or more, you can browse the library while checks continue in the background. You may see initial file details until the check succeeds. Leave the folder connected. Verification resumes after a restart. Subsequent scans reuse unchanged file details.
+Finish file changes before scanning. The server checks saved Archivist metadata against the full contents of the media file. For new files of 1 MiB or more, you can browse the library while checks continue in the background. You may see initial file details until the check succeeds. Leave the folder connected. Verification resumes after a restart. Subsequent scans reuse unchanged file details. Identify & populate waits for checks on the affected books and continues with the others. If the folder disconnects, reconnect it in the same location. The server will retry automatically.
 
 ## Download a discovery report
 

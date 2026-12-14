@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.140
+
+- Find match is centred on Library and review cards. Folder icons load correctly in Home Assistant.
+- Improved focus, spacing and controls across Manage, reading, playback and Admin on both desktop and mobile.
+- Saved metadata checks now have a separate count from online catalogue searches. If a folder disconnects during verification, the server shows the delay and retries automatically.
+- Corrected a queue issue that could leave a book waiting after a saved metadata check finished.
+
 ## 0.10.0-qa.139
 
 - Scan library reads audiobook tags without walking through the audio samples in standard M4A and M4B files.
