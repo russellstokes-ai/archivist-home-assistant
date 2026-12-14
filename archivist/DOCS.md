@@ -54,7 +54,7 @@ Open **Needs review** and choose **Find match** to inspect an uncertain work. Wh
 
 ## Scanning after repairs
 
-Finish all file changes before scanning. The server verifies new and changed Archivist companion files against the full media contents. This can take longer on network storage. Leave the folder connected while it runs. Later scans reuse unchanged file details.
+Finish file changes before scanning. The server checks saved Archivist metadata against the full contents of the media file. For new files of 1 MiB or more, you can browse the library while checks continue in the background. You may see initial file details until the check succeeds. Leave the folder connected. Verification resumes after a restart. Subsequent scans reuse unchanged file details.
 
 ## Download a discovery report
 
@@ -62,7 +62,7 @@ After scanning a folder, open its **Scan & identify** page in **Manage → Folde
 
 ## Manage comic volumes
 
-In **Manage → Bulk edit → Comic volumes**, choose a library folder and search for a series. Owners can also open Comic volumes from the folder details. Editors see only libraries they can edit.
+In **Manage → Bulk edit → Comic volumes**, choose a library folder and search for a series. Editors see only libraries they can edit.
 
 Each list covers one folder, series, reading volume and known series start year. It includes available single-issue comics and recognised comic PDFs with whole issue numbers. **Unassigned** means there is no clear volume. Gaps refer to numbers between the issues on hand. The list omits jumps over 100 and flags truncated results. Two copies with one number may be different printings.
 

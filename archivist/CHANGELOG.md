@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.139
+
+- Scan library reads audiobook tags without walking through the audio samples in standard M4A and M4B files.
+- New files of 1 MiB or more can appear while the server verifies saved Archivist metadata in the background. A count shows remaining checks. Existing user corrections take priority.
+- Open Comic volumes from Manage > Bulk edit. The folder page now keeps Review books aligned with the folder picker.
+- Improved small-screen spacing in Manage, Admin, Library and the reader.
+
 ## 0.10.0-qa.138
 
 - Scan library skips unchanged file records and avoids unnecessary checks for missing metadata files on network shares.
