@@ -16,7 +16,7 @@ Open Archivist through Home Assistant. Create a user in **Admin → Users & acce
 
 For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
-Shelf and Library show square audiobook covers. The player uses a portrait book jacket. Assist checks for missing covers in libraries enrolled in Identify & populate. It can send the recording identifier, title, author and narrator to Audible UK. If that recording is unavailable, another audiobook edition with the same title and author may supply artwork. This leaves recording details unchanged.
+Shelf and Library show square audiobook covers. The player uses a portrait book jacket. Assist checks for missing covers in libraries enrolled in Identify & populate. It can send the recording identifier, title, author and narrator to Audible UK and, if necessary, Audible US. Where the narrator is known, catalogue artwork must match that credit. When a recording is unavailable you can select a cover yourself.
 
 Open **Find match** on an audiobook to choose another cover. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
 

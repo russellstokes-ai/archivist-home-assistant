@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0-qa.144
+
+- In the updated Android app, the server reader opens with a single set of controls. Tap the page to show or hide them.
+- Audiobook cover searches keep known narrator credits when looking for other results. Missing covers and unverified alternate recordings get another check. Your selections and media files stay unchanged.
+
 ## 0.10.0-qa.143
 
 - **Find match** opens audiobook covers first for audio titles. Search by title and optionally narrow by author or narrator. You can pick a cover for a specific recording, including one with an ASIN.
