@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0-qa.145
+
+- Owners and editors can open the menu on a Library cover to use **Archivist Assist**, **Enter ID**, **Edit details** or **Change cover**.
+- Preview a book by ISBN or ASIN, or a comic issue by Grand Comics Database or Metron ID. Check the result before saving.
+- Assist puts matching titles before alternatives. Audiobook cover results show the recording language and prefer the language in your files.
+- Cover changes recheck editing rights before saving. Comic metadata writes stop if an image is empty.
+- The comic reader recognises ZIP, RAR and TAR archives even when the comic extension is wrong. It can also read GIF pages and image names that start with a slash.
+- **Identify & populate** retries after a temporary database lock. A delayed refresh keeps the completed result visible. If a request cannot start, Archivist tells you when to try again.
+
 ## 0.10.0-qa.144
 
 - In the updated Android app, the server reader opens with a single set of controls. Tap the page to show or hide them.

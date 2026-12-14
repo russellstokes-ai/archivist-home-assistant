@@ -18,7 +18,7 @@ For Android, use the direct server address and an access key. The Home Assistant
 
 Shelf and Library show square audiobook covers. The player uses a portrait book jacket. Assist checks for missing covers in libraries enrolled in Identify & populate. It can send the recording identifier, title, author and narrator to Audible UK and, if necessary, Audible US. Where the narrator is known, catalogue artwork must match that credit. When a recording is unavailable you can select a cover yourself.
 
-Open **Find match** on an audiobook to choose another cover. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
+In **Library**, open **⋮ → Change cover** on an audiobook. Where available, the language is shown with each recording. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
 
 ## Reading profiles
 
@@ -38,7 +38,7 @@ Choose **Refresh status** to see completed, pending or failed files. **Companion
 
 ## Updating from an earlier version
 
-Back up Archivist before updating. Your library and review queue carry over. Use **Find match** on existing books without repeating the scan. For previously scanned folders, choose **Identify & populate** to use the new automatic checks. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
+Back up Archivist before updating. Your library and review queue carry over. Use **Library → ⋮ → Archivist Assist** on existing books without repeating the scan. For previously scanned folders, choose **Identify & populate** to use the new automatic checks. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
 
 When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
 
@@ -103,7 +103,11 @@ Leave the server running for background lookups. They can take much longer than 
 
 Owners start in **Manage → Folders**. Open **Needs review** for one folder or use the **Needs review** tab for the whole queue. Editors start in their assigned review queue. Use **Bulk edit** for changes across books. Owners can check scan jobs in **Activity** and manage people, keys and backups in **Admin**.
 
-1. Choose **Find match** on a book in **Needs review** or **Library**. Readers cannot change matches.
+In **Library**, open **⋮** on a cover to choose **Archivist Assist**, **Enter ID**, **Edit details** or **Change cover**. Owners and editors see the menu for titles they can edit.
+
+Use **Enter ID** for an ISBN, ASIN, GCD issue ID or Metron issue ID. You can paste a GCD or Metron issue link. ASIN lookup needs ISBNLab and Metron uses your connected account. Check the preview before confirming.
+
+1. Choose **Archivist Assist** from the cover menu or **Find match** in **Needs review**.
 2. Choose a suggestion or correct the title and author. For comics, enter the series. Leave issue and publisher blank to browse up to 20 issues per catalogue from the first results. Add either detail to narrow the list.
 3. **Search catalogues** uses Open Library for titles, Crossref for book DOIs and GCD for comics. If you connect Metron, comic searches also use your account. Manual searches work even when automatic lookup is off.
 4. Choose **Select**, check the details, then **Confirm match**. The change is saved to the catalogue. Your media files stay unchanged. For an unpublished work, the owner still chooses when to publish it.
