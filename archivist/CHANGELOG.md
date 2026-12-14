@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.143
+
+- **Find match** opens audiobook covers first for audio titles. Search by title and optionally narrow by author or narrator. You can pick a cover for a specific recording, including one with an ASIN.
+- Missing recording covers from earlier searches get another check automatically. If the narrator is unavailable, Shelf and Library can use another audiobook edition of the same work. Your recording details and files stay unchanged.
+- The player keeps its separate book jacket. Comics no longer inherit a book lookup's jacket.
+
 ## 0.10.0-qa.142
 
 - Existing members can sign in on Android and in the browser before a Home Assistant administrator sets a separate owner key. The direct sign-in screen now explains where owners can set their key.
