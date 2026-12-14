@@ -12,11 +12,13 @@ Finish any file repairs and back up the app and media first. Open the installed 
 
 Automatic online matching is on by default. It can send titles, creators, series, issue numbers and identifiers to catalogue services. Cover requests can also reveal reading choices. For local matching, switch off `auto_identify` and restart before adding folders. Manual catalogue searches still go online.
 
-Open Archivist through Home Assistant. In **Admin → Server & backups**, set the access key for your phone or browser. New administrators can choose **Add folder** on Shelf. **Skip for now** dismisses setup permanently. You can always use **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
+Open Archivist through Home Assistant. Create a user in **Admin → Users & access** and assign their libraries. They can sign in straight away with their own key. For direct administrator access, set a separate owner key in **Admin → Server & backups → Phone connection**. New administrators can choose **Add folder** on Shelf. **Skip for now** dismisses setup permanently. You can always use **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
 
 For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
-For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A confirmed Open Library jacket can fill a gap when no recording artwork is available. A cover you have chosen manually takes priority.
+Shelf and Library show square audiobook artwork. Now shows the portrait book jacket. Archivist checks local artwork first. For libraries enrolled in automatic identification, Assist can look up recordings on Audible UK by ASIN or, if missing, by title, author and available narrator. Open Library can provide a jacket for the identified work.
+
+For a single recording without an ASIN, choose **Find match → Audiobook covers** to compare narrators and preview covers. Choose **Save cover** to update Shelf and Library. Your book jacket, metadata and original files stay unchanged.
 
 ## Reading profiles
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.142
+
+- Existing members can sign in on Android and in the browser before a Home Assistant administrator sets a separate owner key. The direct sign-in screen now explains where owners can set their key.
+- Shelf and Library use square audiobook artwork. Now uses a portrait book jacket.
+- Identify & populate can look for recording art by title, author and available narrator details when an ASIN is missing. Choose between ambiguous recordings in **Find match → Audiobook covers**. Saving a recording cover leaves book details and media files unchanged.
+
 ## 0.10.0-qa.141
 
 - Atlas groups Sci-Fi spelling variants across formats and keeps Sci-Fi/Fantasy distinct. Library filters use the same groups.
