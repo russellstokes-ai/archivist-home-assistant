@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-qa.141
+
+- Atlas groups Sci-Fi spelling variants across formats and keeps Sci-Fi/Fantasy distinct. Library filters use the same groups.
+- Search for comics by series alone in Find match. Issue and publisher are optional. Choose a specific result before saving.
+- Scan library can recover unreadable automatic titles, creators and genres from other file details. Uncertain identities return to review. The scan leaves media files unchanged.
+- Vertical swipes scroll the fitted Atlas and comic pages. Manage and Admin keep the current position on refresh and open a new section at the top.
+- PDFs can display a first-page preview when artwork is missing. Confirming a match reuses the jacket you previewed. Audiobook artwork still takes priority over catalogue jackets.
+
 ## 0.10.0-qa.140
 
 - Find match is centred on Library and review cards. Folder icons load correctly in Home Assistant.

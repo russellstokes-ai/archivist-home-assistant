@@ -16,7 +16,7 @@ Open Archivist through Home Assistant. In **Admin → Server & backups**, set th
 
 For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
 
-For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A cover you have chosen manually takes priority.
+For audiobooks, Shelf and Library use artwork from the selected recording. Embedded and folder artwork can be used immediately. For recordings with a consistent Audible identifier, Assist can also fetch and cache the cover from Audible UK. A confirmed Open Library jacket can fill a gap when no recording artwork is available. A cover you have chosen manually takes priority.
 
 ## Reading profiles
 
@@ -55,6 +55,10 @@ Open **Needs review** and choose **Find match** to inspect an uncertain work. Wh
 ## Scanning after repairs
 
 Finish file changes before scanning. The server checks saved Archivist metadata against the full contents of the media file. For new files of 1 MiB or more, you can browse the library while checks continue in the background. You may see initial file details until the check succeeds. Leave the folder connected. Verification resumes after a restart. Subsequent scans reuse unchanged file details. Identify & populate waits for checks on the affected books and continues with the others. If the folder disconnects, reconnect it in the same location. The server will retry automatically.
+
+After upgrading, run **Scan library** on folders with damaged titles. Confirmed edits and files stay untouched. Check **Needs review** for uncertain identities. A readable PDF can display its first page when no artwork is available.
+
+On a touchscreen, swipe over the fitted Atlas to scroll. Zoom in to pan and use **Fit map** to return to page scrolling.
 
 ## Download a discovery report
 
@@ -98,7 +102,7 @@ Leave the server running for background lookups. They can take much longer than 
 Owners start in **Manage → Folders**. Open **Needs review** for one folder or use the **Needs review** tab for the whole queue. Editors start in their assigned review queue. Use **Bulk edit** for changes across books. Owners can check scan jobs in **Activity** and manage people, keys and backups in **Admin**.
 
 1. Choose **Find match** on a book in **Needs review** or **Library**. Readers cannot change matches.
-2. Choose a suggestion or correct the title and author. For comics, enter the series and issue number. Add a publisher if known.
+2. Choose a suggestion or correct the title and author. For comics, enter the series. Leave issue and publisher blank to browse up to 20 issues per catalogue from the first results. Add either detail to narrow the list.
 3. **Search catalogues** uses Open Library for titles, Crossref for book DOIs and GCD for comics. If you connect Metron, comic searches also use your account. Manual searches work even when automatic lookup is off.
 4. Choose **Select**, check the details, then **Confirm match**. The change is saved to the catalogue. Your media files stay unchanged. For an unpublished work, the owner still chooses when to publish it.
 
