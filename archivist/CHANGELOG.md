@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-qa.146
+
+- Confirm an eligible match once to add it to Library and leave Needs review. If a file needs attention, Assist shows why.
+- Compare book results from available catalogues, choose a recording cover with a book match and preview available Metron artwork.
+- See source issues separately from story matches. GCD and Metron can continue independently.
+- Atlas can fill missing genre and year from verified matches, including earlier ones. File details and manual choices take priority.
+- GCD sign-in can use the account allowance when local guest lookups are exhausted. Provider pauses still apply.
+
 ## 0.10.0-qa.145
 
 - Owners and editors can open the menu on a Library cover to use **Archivist Assist**, **Enter ID**, **Edit details** or **Change cover**.
