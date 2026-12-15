@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.149
+
+- Search more editions and comic stories in Archivist Assist. Compare artwork, language and issue details.
+- Retry GCD sign-in independently of catalogue pauses. Keep Metron available during GCD delays.
+- Fill missing genres from verified comic runs while preserving manual edits.
+- Remove and restore library entries without deleting files. Reconnect missing files from Manage.
+
 ## 0.10.0-qa.148
 
 - Find a book under each of its genres in Atlas and Library. A search for Sci-Fi also finds Space Opera. Your original tags stay unchanged.

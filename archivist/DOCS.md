@@ -4,6 +4,12 @@
 
 Add `https://github.com/russellstokes-ai/archivist-home-assistant` in **Settings → Apps → Install app → menu → Repositories**. Install **Archivist**, start it, and choose **Open Web UI**. The app requires Home Assistant with Supervisor and an amd64 or aarch64 host. It downloads the corresponding public runtime release and checks its SHA-256 against the included manifest. A GitHub login is not required. Installation requires internet access and the matching release files must be available.
 
+## Restore or reconnect a book
+
+In Library, open the three-dot menu and choose **Remove from library** to remove a listing for everyone. The original files, bookmarks and progress stay in place. To restore the entry, choose **Manage → Folders → Removed & missing**.
+
+If you moved a file, scan its original folder first. Choose **Relink** on the missing entry and confirm the exact file. Only eligible files of the same size and format in the same source appear. If a drive is offline, reconnect it and rescan instead.
+
 ## Update an existing installation
 
 Finish any file repairs and back up the app and media first. Open the installed **Archivist** entry in **Settings → Apps** and select **Update**. If the new version has not appeared yet, refresh the app store’s update list. An installation from this repository keeps its library, settings and access keys during the update.
