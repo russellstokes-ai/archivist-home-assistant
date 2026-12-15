@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.148
+
+- Find a book under each of its genres in Atlas and Library. A search for Sci-Fi also finds Space Opera. Your original tags stay unchanged.
+- See the same publication year in Atlas, Library and the discovery report. The report also lists genre groups and identifies verified portrait covers.
+- Use a compatible app to find files with missing or conflicting details. Owners and editors see only files they can edit.
+- Open the Privacy Policy from setup, the unlock screen or your profile menu.
+
 ## 0.10.0-qa.147
 
 - Filter for missing details by format. A missing cover, genre or year no longer sends a confirmed title back to review.

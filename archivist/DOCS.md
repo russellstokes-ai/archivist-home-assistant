@@ -20,6 +20,8 @@ Shelf and Library show square audiobook covers. The player uses a portrait book 
 
 In **Library**, open **⋮ → Change cover** on an audiobook. Where available, the language is shown with each recording. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
 
+Open **Privacy Policy** during setup, on the unlock screen or from your profile menu.
+
 ## Reading profiles
 
 Home Assistant ingress uses the shared administrator profile. For separate reading histories, create a profile for each reader in **Admin → Users & access** and sign in at the direct server address with that reader’s key. **My stats** is available on Shelf and in the profile menu. **Admin → Overview** shows library, discovery, storage and account totals.
@@ -51,6 +53,8 @@ Back up Archivist before updating. Your library and review queue carry over. Use
 When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
 
 ## Explore and listen
+
+Atlas and Library group related genres together. For example, Sci-Fi includes Space Opera. A title can appear under several genres and still counts once in your library total. The original tags stay intact.
 
 Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
 
