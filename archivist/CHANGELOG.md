@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.150
+
+- Sign in to GCD when anonymous searches run out. If GCD requests a pause, leave Connect open for priority when it ends.
+- Check individual comic stories against their source issues and use verified genres and years in Atlas.
+- Retry missing audiobook artwork while keeping your selected covers.
+- Restore confirmed titles held by old filename warnings. Removed and deliberately unpublished titles stay out of Library.
+
 ## 0.10.0-qa.149
 
 - Search more editions and comic stories in Archivist Assist. Compare artwork, language and issue details.
