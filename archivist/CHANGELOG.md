@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0-qa.147
+
+- Filter for missing details by format. A missing cover, genre or year no longer sends a confirmed title back to review.
+- Preview the fields a match would change. Keep manually selected artwork and see a warning if a different match could change the catalogue cover.
+- Recover missing covers, publication years and genres for eligible confirmed books in the background. Preserve manual edits and locked fields.
+- Recover a browser audiobook save after a lost connection. Position and listening time save together, so a retry counts the time once.
+- Keep a saved metadata check pending when a drive disconnects during verification.
+- Retry first-time setup after a failed sign-in and keep the existing owner key if a replacement fails.
+- Reject damaged or unassigned reader records before restoring a backup.
+- Prevent an open audiobook or book from saving progress to a different profile. Sync honours library permissions when a title spans multiple folders.
+- Restore reading and listening activity, goals, achievements, bookmarks and notes on another signed-in Android device. Each profile keeps its own history.
+- Resume downloaded comics after reconnecting. If two devices disagree about a reading position, Archivist protects the newer save.
+- Turn pages and zoom in streamed comics. Reopening a CBR or CBT can reuse its page list.
+- View mobile and browser activity in My stats. The browser reader can retry an interrupted save while the book stays open.
+
 ## 0.10.0-qa.146
 
 - Confirm an eligible match once to add it to Library and leave Needs review. If a file needs attention, Assist shows why.

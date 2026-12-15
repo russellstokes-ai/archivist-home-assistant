@@ -24,6 +24,14 @@ In **Library**, open **⋮ → Change cover** on an audiobook. Where available, 
 
 Home Assistant ingress uses the shared administrator profile. For separate reading histories, create a profile for each reader in **Admin → Users & access** and sign in at the direct server address with that reader’s key. **My stats** is available on Shelf and in the profile menu. **Admin → Overview** shows library, discovery, storage and account totals.
 
+## Reading offline
+
+Sign in with your own profile once while online, then download a title before leaving the network. The Android app keeps your activity and saved positions on the device. It checks for changes when you return to the app and while it is open. If two devices changed the same position, check the sync notice before deciding where to resume.
+
+With a compatible Android app, bookmarks, highlights and notes for server titles also follow your profile. Notes for books that exist only on the device stay there. Reading time and page counts for those books can sync without filenames or titles. The database backup includes synced profile data, so keep backups private.
+
+In a browser, keep the reader open until a connection returns if an interrupted save is pending.
+
 ## Saving confirmed metadata
 
 In **Manage → Folders**, open **Save metadata** for the folder, choose a destination and select **Save setting**. Only an administrator can enable file changes. These choices apply to future admin confirmations and completed edits. Scanning, automatic suggestions and other users’ edits never request a write.
@@ -100,6 +108,8 @@ The progress bar counts local checks. After **Local checks complete**, you can u
 Leave the server running for background lookups. They can take much longer than the local checks. A second scan is unnecessary unless your files have changed. To choose a match yourself, open **Needs review**. Manual comic lookups share the catalogue request limit.
 
 ## Find a match
+
+When you choose a match, check which details will change. A cover you selected stays in place. A different catalogue match can change linked artwork. Use the missing details filters to find gaps without sending confirmed titles back to review.
 
 Owners start in **Manage → Folders**. Open **Needs review** for one folder or use the **Needs review** tab for the whole queue. Editors start in their assigned review queue. Use **Bulk edit** for changes across books. Owners can check scan jobs in **Activity** and manage people, keys and backups in **Admin**.
 
