@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-qa.153
+
+- Upload a JPEG or PNG in Edit manually. Save the cover on its own, or with the corrected details. Preview and adjust a square crop for a recording.
+- Check the five built-in catalogue connections from Admin. Connect Google Books with a restricted Books API key to review book editions within Assist.
+- Find match reports catalogue activity and can check a known comic source range in both GCD and Metron. Source issues remain references.
+- Recognise saved stories and collected volumes when the title, series and file evidence agree. Keep catalogue verification separate.
+- Resolve Inventaire ISBN redirects. Check additional audiobook artwork and retain verified recording covers when filling genre and year.
+
 ## 0.10.0-qa.152
 
 - Find match accepts titles, IDs and supported catalogue links. Compare suggestions from multiple catalogues and keep earlier results if a search fails.
