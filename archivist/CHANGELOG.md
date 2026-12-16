@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-qa.152
+
+- Find match accepts titles, IDs and supported catalogue links. Compare suggestions from multiple catalogues and keep earlier results if a search fails.
+- Compare audiobook recordings by narrator, runtime and edition. Save a cover separately or confirm a title. Missing artwork gets another chance after updating.
+- Match a whole comic story or look up a related issue without replacing the collection. Keep edition identifiers separate.
+- Atlas groups related genres under 16 headings and keeps original subjects searchable.
+
 ## 0.10.0-qa.151
 
 - Open your profile and choose **Appearance** for Default (teal), Light or Dark (black). Each browser remembers your choice per profile.
