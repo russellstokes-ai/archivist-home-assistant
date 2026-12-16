@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-qa.151
+
+- Open your profile and choose **Appearance** for Default (teal), Light or Dark (black). Each browser remembers your choice per profile.
+- Edit search clues in **Find match** or enter details manually. Keep a comic story separate from the issues it spans.
+- Check for missing genre and year before confirming. Eligible titles leave review and appear in Library and Atlas.
+- Explore individual titles in Atlas and see your Reading Rhythm in **My stats**.
+- Follow audiobook chapters or switch to whole-book progress. Saved rewinds survive a lost server reply.
+
 ## 0.10.0-qa.150
 
 - Sign in to GCD when anonymous searches run out. If GCD requests a pause, leave Connect open for priority when it ends.

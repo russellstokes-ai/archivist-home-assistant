@@ -60,9 +60,11 @@ When online matching is enabled, Assist checks valid ISBNs with Open Library and
 
 ## Explore and listen
 
+Open your profile in the top right and choose **Appearance**. **Default** uses Archivist teal, **Light** uses a pale background and **Dark** uses black. Each profile has its own choice in this browser. Open **My stats** to explore Reading Rhythm by day, week, month or year.
+
 Atlas and Library group related genres together. For example, Sci-Fi includes Space Opera. A title can appear under several genres and still counts once in your library total. The original tags stay intact.
 
-Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The chapter list appears when chapter markers are available.
+Atlas groups stars by genre. Select Genre, Format or Year to see the breakdown below the constellation. Large libraries show a selection of stars at first. Search for a title or zoom in to find more. In the player, select a track, skip 15 seconds or adjust speed. The meter follows chapters when markers are available. Select **Chapter** or **Track** to see progress through the whole book. If total duration is unknown, the meter uses tracks.
 
 ## Automatic file checks
 
@@ -128,10 +130,10 @@ In **Library**, open **⋮** on a cover to choose **Archivist Assist**, **Enter 
 Use **Enter ID** for an ISBN, ASIN, GCD issue ID or Metron issue ID. You can paste a GCD or Metron issue link. ASIN lookup needs ISBNLab and Metron uses your connected account. Check the preview before confirming.
 
 1. Choose **Archivist Assist** from the cover menu or **Find match** in **Needs review**.
-2. Choose a suggestion or correct the title and author. For comics, enter the series. Leave issue and publisher blank to browse up to 20 issues per catalogue from the first results. Add either detail to narrow the list.
+2. Compare the file and cover with the suggestions. Edit the title or other clues and search again. For comics, you can search by story or series. Issue and publisher are optional. Keep the full range for a collection.
 3. **Search catalogues** tries Open Library and, where relevant, ISBNLab, Inventaire and Crossref. **Search Google Books** opens an external search in a new tab. To use an ISBN you find there, choose **Enter ID**. Comic searches use GCD and a connected Metron account. Manual searches work even when automatic lookup is off.
-4. Choose **Select** and check the details. For audio, choose a recording cover if one is available. A related comic issue is a reference, not a match for an individual story.
-5. Choose **Confirm match**. Eligible titles move from **Needs review** to **Library** automatically. If a file needs attention, Assist explains why. A title deliberately kept unpublished stays unpublished. File updates follow your metadata settings.
+4. Choose **Select** or **Identify manually**. Check the genre and year, filling in any gaps. For audio, choose a recording cover if one is available. Related issues are references for the story.
+5. Choose **Confirm match** or **Confirm details**. Eligible titles leave **Needs review** and appear in **Library** and **Atlas** automatically. If a file needs attention, Assist explains why. A title deliberately kept unpublished stays unpublished. File updates follow your metadata settings.
 
 ## Backups and updates
 
