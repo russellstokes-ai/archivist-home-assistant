@@ -121,6 +121,10 @@ The progress bar counts local checks. After **Local checks complete**, you can u
 
 Leave the server running for background lookups. They can take much longer than the local checks. A second scan is unnecessary unless your files have changed. To choose a match yourself, open **Needs review**. Manual comic lookups share the catalogue request limit.
 
+## Consolidate genres
+
+Atlas automatically groups related genres. To save a common genre on existing titles, sign in as the owner and open **Manage → Bulk edit → Reconcile genres**. Check up to 40 proposed changes and select **Apply changes**, then **Preview next batch**. Archivist preserves manual edits and original subjects. Ambiguous subjects, conflicting records and grouped works need individual review.
+
 ## Find a match
 
 When you choose a match, check which details will change. A cover you selected stays in place. A different catalogue match can change linked artwork. Use the missing details filters to find gaps without sending confirmed titles back to review.

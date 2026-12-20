@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-qa.154
+
+- Read from your saved comic page while nearby pages load. A thin line under the toolbar tracks their progress.
+- Find matches, edit details and choose covers in one place. Review files one at a time from Manage → Bulk edit.
+- Correct a book or comic’s type and switch back to automatic detection at any time.
+- Preview genre changes in groups of 40. Protected edits and original subjects are preserved.
+- Keep unchanged covers on screen during refreshes. Fixed opening Now without a recent selection.
+
 ## 0.10.0-qa.153
 
 - Upload a JPEG or PNG in Edit manually. Save the cover on its own, or with the corrected details. Preview and adjust a square crop for a recording.
