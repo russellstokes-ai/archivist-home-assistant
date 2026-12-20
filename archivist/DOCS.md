@@ -88,6 +88,8 @@ After scanning a folder, open its **Scan & identify** page in **Manage → Folde
 
 ## Manage comic volumes
 
+In **Manage → Bulk edit**, choose **Missing field → Genre** to find titles that Atlas cannot classify. Choose a genre and preview the changes. If you include the rest of a series, check the selected titles before saving. If a batch stops, completed changes are kept. Preview the remaining titles to continue.
+
 In **Manage → Bulk edit → Comic volumes**, choose a library folder and search for a series. Editors see only libraries they can edit.
 
 Each list covers one folder, series, reading volume and known series start year. It includes available single-issue comics and recognised comic PDFs with whole issue numbers. **Unassigned** means there is no clear volume. Gaps refer to numbers between the issues on hand. The list omits jumps over 100 and flags truncated results. Two copies with one number may be different printings.

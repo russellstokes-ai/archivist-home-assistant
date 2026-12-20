@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.155
+
+- Atlas fills missing comic genres from reliable issue and series information. Existing genres, protected edits and original files stay intact.
+- In Manage → Bulk edit, the missing genre filter now follows Atlas. Preview genre changes across a series, then save in batches.
+- Atlas shows small percentages as decimals. Removed titles no longer appear in the available catalogue.
+
 ## 0.10.0-qa.154
 
 - Read from your saved comic page while nearby pages load. A thin line under the toolbar tracks their progress.
