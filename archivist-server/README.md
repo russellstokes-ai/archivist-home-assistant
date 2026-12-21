@@ -98,7 +98,7 @@ For a full rollback, record your version, stop the server with `docker compose s
 2. Under **Backup & recovery**, select the saved `.db` file and choose **Verify & stage restore**. Once verified, run `docker compose restart server`. The backup replaces the current database. Later changes may be lost.
 3. Sign in again and check reading positions, library access and catalogue connections. Revoke any keys or permissions removed after the backup.
 
-Archivist keeps `archivist.db.before-restore` after a restore. Before another restore, stop the server and archive that copy with any matching `-wal` and `-shm` files outside the data volume. A later restore will stop at startup if it would overwrite the earlier copy.
+Archivist keeps `archivist.db.before-restore` after a restore. Before another restore, stop the server and archive that copy with any matching `-wal` and `-shm` files outside the data volume. Archivist checks for this copy before accepting another restore.
 
 ## Updates
 

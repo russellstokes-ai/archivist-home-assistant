@@ -41,7 +41,7 @@ For Android, enter the direct server address and the reader’s full access key.
 3. To recover the database, save a current backup first. The upload limit is 256 MiB. For larger libraries, use a complete app backup. Under **Backup & recovery**, select the saved `.db` file and choose **Verify & stage restore**. Confirm, wait for verification and restart Archivist in Home Assistant. This replaces the active database on restart. Changes made since the backup may be lost.
 4. Sign in again. Check folders, reading positions, permissions and catalogue connections. Revoke any keys or permissions that were removed after the backup before reopening access.
 
-**Before a second database restore**, check for an earlier recovery copy. Archivist keeps the previous database as `archivist.db.before-restore` and will stop at startup if a second restore would overwrite it. Stop the app and archive that copy and any matching `-wal` and `-shm` files together outside the data folder. If you cannot access the app’s data, use a complete Home Assistant backup or ask for help before staging another restore.
+**Before a second database restore**, check for an earlier recovery copy. Archivist keeps the previous database as `archivist.db.before-restore` and checks for it before accepting a second restore. Stop the app and archive that copy and any matching `-wal` and `-shm` files together outside the data folder. If you cannot access the app’s data, use a complete Home Assistant backup or ask for help before staging another restore.
 
 ## Update Archivist
 

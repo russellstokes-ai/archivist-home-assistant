@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.157
+
+- Keep the current browser signed in when you change the owner key. Other owner sessions close.
+- Warn before staging a second restore if the prior recovery snapshot still exists.
+- Refuse newer database formats before changing data on startup or restore.
+
 ## 0.10.0-qa.156
 
 - Find match keeps comics in comic search. Choose “Search as a book” to switch.
