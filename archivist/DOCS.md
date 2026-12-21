@@ -1,5 +1,9 @@
 # Archivist for Home Assistant
 
+## Comic specials and annuals
+
+Open **Find match**. Enter the title or series and the year on the cover. Leave the issue blank if you’re unsure. Choose **Search**, check the suggested issue, then select **Use issue** and confirm.
+
 ## Install
 
 Add `https://github.com/russellstokes-ai/archivist-home-assistant` in **Settings → Apps → Install app → menu → Repositories**. Install **Archivist**, start it, and choose **Open Web UI**. The app requires Home Assistant with Supervisor and an amd64 or aarch64 host. It downloads the corresponding public runtime release and checks its SHA-256 against the included manifest. A GitHub login is not required. Installation requires internet access and the matching release files must be available.

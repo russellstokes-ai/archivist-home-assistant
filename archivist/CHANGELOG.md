@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-qa.156
+
+- Find match keeps comics in comic search. Choose “Search as a book” to switch.
+- For annuals and specials, search by title and cover year without knowing the issue number.
+- Wider searches keep your edits to the series, issue, publisher and year. Saved matches stay intact.
+
 ## 0.10.0-qa.155
 
 - Atlas fills missing comic genres from reliable issue and series information. Existing genres, protected edits and original files stay intact.
