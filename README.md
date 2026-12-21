@@ -6,7 +6,16 @@
 
 Bring your books, audiobooks and comics together on your own server. Browse covers, read or listen in the browser, and pick up where you left off. Give each reader a key, choose which libraries they can open and keep their reading histories separate.
 
-**QA channel** · [Latest release notes](archivist/CHANGELOG.md) · [Home Assistant guide](archivist/DOCS.md) · [Linux and NAS guide](archivist-server/README.md)
+**Preview release** · [Latest release notes](archivist/CHANGELOG.md) · [Home Assistant guide](archivist/DOCS.md) · [Linux and NAS guide](archivist-server/README.md)
+
+## What you can do
+
+| Feature | How it works |
+| --- | --- |
+| **Read and listen** | Open a comic, switch chapters or resume an audiobook from your own Shelf. |
+| **Find a match** | Compare editions in Archivist Assist. Keep your own corrections and upload missing covers. |
+| **Explore Atlas** | Browse a constellation of titles by genre, format and publication year. |
+| **Manage a collection** | Review uncertain matches, group comic volumes and preview changes across a series. |
 
 ## Choose where to run Archivist
 
@@ -55,4 +64,4 @@ Online matching can send titles, creators and identifiers to catalogue services.
 
 ## Get help
 
-Start with [Home Assistant troubleshooting](archivist/DOCS.md#troubleshooting) or [Linux and NAS troubleshooting](archivist-server/README.md#troubleshooting). Include the version, installation method and exact error when asking for help. Remove names, addresses, paths, keys and book details. Keep backups and discovery reports private.
+Start with [Home Assistant troubleshooting](archivist/DOCS.md#troubleshooting) or [Linux and NAS troubleshooting](archivist-server/README.md#troubleshooting). For [support](mailto:oracbot@gmail.com), include your server version, installation method and the exact error. Remove names, addresses, paths, keys and book details. Keep backups and discovery reports private.

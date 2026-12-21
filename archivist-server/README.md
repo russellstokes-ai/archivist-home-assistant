@@ -102,7 +102,9 @@ Archivist keeps `archivist.db.before-restore` after a restore. Before another re
 
 ## Updates
 
-[Back up](#backups) first. Run `sh install.sh` in your existing installation folder for the latest published server, or pass an explicit version. Keep your existing `.env` and Compose files. Check `docker compose ps`, open a title and verify a reader’s progress.
+[Back up](#backups) first. Run `sh install.sh` in your existing installation folder for the latest published standalone version, including preview builds. For a specific update, pass its version. The installer refuses downgrades. Keep your existing `.env` and Compose files. Check `docker compose ps`, open a title and verify a reader’s progress.
+
+If an update fails after starting the server, the installer retains the previous `.env` image setting. The container or database may already have changed. Check `docker compose logs --tail=50 server` before restarting.
 
 To roll back, stop the server and restore the previous image, configuration and matching pre-update data together. Avoid starting an older server against an upgraded database.
 

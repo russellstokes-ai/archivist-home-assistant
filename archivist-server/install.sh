@@ -28,8 +28,17 @@ if [ "$arg" = --version ]; then
     docker compose ps server
     exit 0
 fi
-# Compose resolves the environment and paths. No user shell commands are evaluated.
-paths=$(docker compose config --format json | awk -F'"' '/"source":/ {path=$4} /"target": "\/(media|extra-media\/[^"]+)"/ {print path}')
+# Read just the configured media mounts. Preserve spaces and escaped quotes.
+paths=$(docker compose config --format json | awk '
+  /^[[:space:]]*"source":/ {
+    path=$0
+    sub(/^[[:space:]]*"source":[[:space:]]*"/, "", path)
+    sub(/",?$/, "", path)
+    gsub(/\\"/, "\"", path)
+    gsub(/\\\\/, "\\", path)
+  }
+  /"target":[[:space:]]*"\/(media|extra-media\/[^"]+)"/ {print path}
+')
 if [ -n "$paths" ]; then
     while IFS= read -r media; do
         [ -d "$media" ] || die "Media directory missing: $media"
@@ -53,13 +62,45 @@ repo=russellstokes-ai/archivist-home-assistant
 get() {
     curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 15 --max-time 1200 "$1" -o "$2"
 }
+# Compare numeric components, with qa < rc < stable for the same base version.
+newest() {
+    awk -F'[.-]' '
+      /^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$/ {
+        rank = $4 == "qa" ? 1 : ($4 == "rc" ? 2 : 3)
+        key = sprintf("%012d.%012d.%012d.%d.%012d", $1, $2, $3, rank, $5)
+        if (key > best) {best=key; version=$0}
+      }
+      END {print version}
+    '
+}
 version=$arg
 if [ -z "$version" ]; then
-    get "https://raw.githubusercontent.com/$repo/main/archivist/runtime-manifest.json" "$work/runtime.json"
-    version=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$work/runtime.json")
+    # Anonymous requests list published releases, including QA prereleases.
+    get "https://api.github.com/repos/$repo/releases?per_page=100" "$work/releases.json" ||
+        die 'Cannot list public releases. Retry later or specify a known version.'
+    version=$(grep -Eo '"tag_name"[[:space:]]*:[[:space:]]*"server-v[0-9a-z.-]+"' "$work/releases.json" |
+        sed 's/.*server-v//;s/"$//' | newest)
+    [ -n "$version" ] || die 'No public standalone release found. Check available versions before retrying.'
 fi
 printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$' || die 'Invalid release version.'
 [ "$(printf '%s\n' "$version" | wc -l)" -eq 1 ] || die 'Specify a single release.'
+# Check the saved image and any container left by a previous update attempt.
+configured=$(docker compose config --images)
+container=$(docker compose ps --all -q server)
+existing=
+if [ -n "$container" ]; then
+    existing=$(docker inspect --format '{{.Config.Image}}' "$container")
+    if [ "$existing" = archivist-server:local ]; then
+        live=$(docker compose exec -T server wget -qO- http://127.0.0.1:5056/healthz |
+            sed -n 's/.*"version":"\([^"]*\)".*/\1/p' | newest)
+        [ -n "$live" ] || die 'Start the local build first so its version can be checked.'
+        existing=archivist-server:$live
+    fi
+fi
+installed=$(printf '%s\n' "$configured" "$existing" | sed -n 's/^archivist-server://p' | newest)
+if [ -n "$installed" ] && [ "$(printf '%s\n' "$version" "$installed" | newest)" != "$version" ]; then
+    die "Refusing downgrade from $installed to $version. Restore the matching image, settings and database backup together."
+fi
 url="https://github.com/$repo/releases/download/server-v$version"
 image="archivist-server:$version"
 archive="archivist-server-$version-linux-$arch.tar.gz"

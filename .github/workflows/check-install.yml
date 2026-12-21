@@ -101,14 +101,24 @@ jobs:
           sha256sum "${files[@]}" > SHA256SUMS
           if gh release view "$tag" --json isDraft > "$RUNNER_TEMP/existing" 2>/dev/null; then
             if jq -e '.isDraft == false' "$RUNNER_TEMP/existing" >/dev/null; then
-              echo "Release $tag already published. Leaving it unchanged."
+              echo "Checking the published $tag without replacing it."
+              mkdir "$RUNNER_TEMP/live"
+              gh release download "$tag" --dir "$RUNNER_TEMP/live"
+              cd "$RUNNER_TEMP/live"
+              sha256sum "${files[@]}" | cmp - SHA256SUMS
               exit 0
             fi
-            test "$(gh release view "$tag" --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
+            # An interrupted draft can resume on a later fix for the same runtime.
+            previous=$(gh release view "$tag" --json targetCommitish -q .targetCommitish)
+            if [ "$previous" != "$GITHUB_SHA" ]; then
+              gh api "repos/$GH_REPO/contents/archivist/runtime-manifest.json?ref=$previous" --jq .content | base64 -d | cmp - ../archivist/runtime-manifest.json
+              gh release edit "$tag" --target "$GITHUB_SHA"
+            fi
           else
             gh release create "$tag" --target "$GITHUB_SHA" --draft --title "Archivist Server $version · Linux and NAS" \
               --notes "Install with Docker Compose on Linux or a NAS. See the [setup guide](https://github.com/$GH_REPO/blob/$tag/archivist-server/README.md) and [release notes](https://github.com/$GH_REPO/blob/$tag/archivist/CHANGELOG.md). Back up your data before updating. Home Assistant users update in Home Assistant."
           fi
+          test "$(gh release view "$tag" --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
           gh release upload "$tag" "${files[@]}" SHA256SUMS --clobber
           mkdir "$RUNNER_TEMP/verify"
           gh release download "$tag" --dir "$RUNNER_TEMP/verify"
