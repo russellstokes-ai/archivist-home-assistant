@@ -13,8 +13,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: ha-server-0.10.0-qa.156
-      TARGET: 4673e7e52d06da580e23b5f0421ad6c89d0e1a43
+      TAG: ha-server-0.10.0-qa.157
+      TARGET: 705659d01d45ee1262e072d0a5286edd90d13517
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,16 +26,16 @@ jobs:
         run: |
           set -euo pipefail
           for arch in amd64 aarch64; do
-            base="archives/Archivist-Server-0.10.0-qa.155-Home-Assistant-$arch.zip"
-            gh release download ha-server-0.10.0-qa.155 --pattern "$(basename "$base")" --dir archives
-            patch="archives/qa156-$arch.bsdiff"
+            base="archives/Archivist-Server-0.10.0-qa.156-Home-Assistant-$arch.zip"
+            gh release download ha-server-0.10.0-qa.156 --pattern "$(basename "$base")" --dir archives
+            patch="archives/qa157-$arch.bsdiff"
             case "$arch" in
-              amd64) prior=097e936aae69ff42851b1f60a41b28522f447a12cf34e8b37b25b89ba411f690; delta=fb8fd3d831dbc9789f8fb969b705084b0e3a6febc24483a86bb630a959d37357 ;;
-              aarch64) prior=b81d54bf75acd0100dc26af1bd1dae3e95259216089cd05ca1474dc2327953f2; delta=e03a5fb84de28b4ff9dbae198b04941f2e1b826150051bb27bf10a473736c18d ;;
+              amd64) prior=09cc2ac400f5b0887b2aaf62fb7a1a1dc1a6320134df528f09a6d37e7188c7a6; delta=570e9dfe15e1f4bb48cfaa6dcc1089c26b985c8c47c35ac240c99493a544924a ;;
+              aarch64) prior=1bab69b8d809c453282bbece76aed29b9ccdc0d8f435a7c17bf811c9bc87cd60; delta=3c80985a89a2595e58aec87e19433759a9f8143d383a2a212116cea703816bad ;;
             esac
             echo "$prior  $base" | sha256sum -c -
             echo "$delta  $patch" | sha256sum -c -
-            python3 checks/runtime-delta.py apply "$base" "$patch" "archives/Archivist-Server-0.10.0-qa.156-Home-Assistant-$arch.zip"
+            python3 checks/runtime-delta.py apply "$base" "$patch" "archives/Archivist-Server-0.10.0-qa.157-Home-Assistant-$arch.zip"
           done
       - name: Verify the runtime archives and publish the release
         shell: bash
@@ -43,22 +43,22 @@ jobs:
           set -euo pipefail
           for arch in amd64 aarch64; do
             case "$arch" in
-              amd64) digest=09cc2ac400f5b0887b2aaf62fb7a1a1dc1a6320134df528f09a6d37e7188c7a6 ;;
-              aarch64) digest=1bab69b8d809c453282bbece76aed29b9ccdc0d8f435a7c17bf811c9bc87cd60 ;;
+              amd64) digest=5954529167b271a15f0ce0bf5ae3aa6c07d4cb63cc93704875ed01b4df9dc58a ;;
+              aarch64) digest=b3cfde5c2831da4161c7bc91024a5b1e879ce8d7f16a958353085e4a122ba73f ;;
             esac
-            archive="archives/Archivist-Server-0.10.0-qa.156-Home-Assistant-$arch.zip"
+            archive="archives/Archivist-Server-0.10.0-qa.157-Home-Assistant-$arch.zip"
             echo "$digest  $archive" | sha256sum -c -
             unzip -tq "$archive"
-            unzip -p "$archive" archivist/config.yaml | grep -Fx 'version: 0.10.0-qa.156'
+            unzip -p "$archive" archivist/config.yaml | grep -Fx 'version: 0.10.0-qa.157'
             unzip -p "$archive" archivist/config.yaml | grep -Fx "  - $arch"
           done
           if ! gh release view "$TAG" --json databaseId > /dev/null 2>&1; then
-            gh release create "$TAG" --draft --prerelease --target "$TARGET" --title 'Archivist Server QA156 for Home Assistant' --notes 'Back up before updating. QA156 keeps comic searches in comic catalogues and lets you find specials by series and cover year without an issue number.'
+            gh release create "$TAG" --draft --prerelease --target "$TARGET" --title 'Archivist Server QA157 for Home Assistant' --notes 'Back up before updating. QA157 checks recovery snapshots before a restore, protects newer databases and keeps your current browser signed in when you change the owner key.'
           fi
           gh release view "$TAG" --json targetCommitish --jq .targetCommitish | grep -Fx "$TARGET"
           release=$(gh release view "$TAG" --json databaseId --jq .databaseId)
           for arch in amd64 aarch64; do
-            name="Archivist-Server-0.10.0-qa.156-Home-Assistant-$arch.zip"
+            name="Archivist-Server-0.10.0-qa.157-Home-Assistant-$arch.zip"
             if ! gh api "repos/$GH_REPO/releases/$release/assets" | jq -e --arg n "$name" 'any(.[]; .name==$n)' >/dev/null; then
               gh release view "$TAG" --json isDraft --jq .isDraft | grep -Fx true
               gh release upload "$TAG" "archives/$name"
@@ -70,13 +70,13 @@ jobs:
           gh api "repos/$GH_REPO/releases/$release/assets" | jq -e 'length==2' >/dev/null
           gh release edit "$TAG" --draft=false --prerelease --latest=false
           for arch in amd64 aarch64; do
-            name="Archivist-Server-0.10.0-qa.156-Home-Assistant-$arch.zip"
+            name="Archivist-Server-0.10.0-qa.157-Home-Assistant-$arch.zip"
             curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/$GH_REPO/releases/download/$TAG/$name" -o "$RUNNER_TEMP/public-$arch.zip"
             cmp "archives/$name" "$RUNNER_TEMP/public-$arch.zip"
           done
 
   install:
-    name: Check public QA156 installer (${{ matrix.arch }})
+    name: Check public QA157 installer (${{ matrix.arch }})
     needs: publish
     permissions:
       contents: read
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4673e7e52d06da580e23b5f0421ad6c89d0e1a43
+          ref: 705659d01d45ee1262e072d0a5286edd90d13517
           persist-credentials: false
       - name: Exercise the same installer that Home Assistant will receive
         env:
