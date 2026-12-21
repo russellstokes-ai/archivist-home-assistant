@@ -1,10 +1,13 @@
-name: Check public installer
+name: Verify and publish server installers
 on:
   workflow_dispatch:
   push:
-    paths: ['archivist/**', 'checks/**', '.github/workflows/check-install.yml']
+    paths: ['archivist/**', 'archivist-server/**', 'checks/**', '.github/workflows/check-install.yml']
   pull_request:
-    paths: ['archivist/**', 'checks/**', '.github/workflows/check-install.yml']
+    paths: ['archivist/**', 'archivist-server/**', 'checks/**', '.github/workflows/check-install.yml']
+concurrency:
+  group: archivist-installers-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -18,7 +21,7 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -27,3 +30,94 @@ jobs:
         env:
           ADDON_ARCH: ${{ matrix.arch }}
         run: bash checks/install-smoke.sh
+
+      - name: Build and test the standalone installation
+        working-directory: archivist-server
+        env:
+          ADDON_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version ../archivist/runtime-manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$ ]]
+          case "$ADDON_ARCH" in amd64) arch=amd64;; aarch64) arch=arm64;; *) exit 1;; esac
+          image="archivist-server:$version"
+          sh -n install.sh
+          sh -n smoke-test.sh
+          cp .env.example .env
+          if sh install.sh --check > "$RUNNER_TEMP/unset-path" 2>&1; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/QA Library"
+          sed -i "s|^ARCHIVIST_MEDIA_PATH=.*|ARCHIVIST_MEDIA_PATH='$RUNNER_TEMP/QA Library'|" .env
+          sh install.sh --check
+          docker compose build server
+          docker tag archivist-server:local "$image"
+          test "$(docker image inspect "$image" -f '{{.Architecture}}')" = "$arch"
+          test "$(docker image inspect "$image" -f '{{.Config.User}}')" = "10001:10001"
+          sh smoke-test.sh "$image"
+          out="$RUNNER_TEMP/images"
+          mkdir -p "$out"
+          file="archivist-server-$version-linux-$arch.tar.gz"
+          docker save "$image" | gzip -1 > "$out/$file"
+          docker image rm "$image" archivist-server:local
+          bash ../checks/test-standalone-install.sh "$out" "$file" "$version"
+          printf 'ARCH=%s\n' "$arch" >> "$GITHUB_ENV"
+      - name: Pass tested image to the release job
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: standalone-${{ env.ARCH }}
+          path: ${{ runner.temp }}/images/*.tar.gz
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+  standalone-release:
+    needs: install
+    if: github.repository == 'russellstokes-ai/archivist-home-assistant' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: standalone-*
+          path: images
+          merge-multiple: true
+      - name: Publish both verified images together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version archivist/runtime-manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$ ]]
+          tag="server-v$version"
+          files=("archivist-server-$version-linux-amd64.tar.gz" "archivist-server-$version-linux-arm64.tar.gz")
+          cd images
+          for f in "${files[@]}"; do test -s "$f"; gzip -t "$f"; done
+          sha256sum "${files[@]}" > SHA256SUMS
+          if gh release view "$tag" --json isDraft > "$RUNNER_TEMP/existing" 2>/dev/null; then
+            if jq -e '.isDraft == false' "$RUNNER_TEMP/existing" >/dev/null; then
+              echo "Release $tag already published. Leaving it unchanged."
+              exit 0
+            fi
+            test "$(gh release view "$tag" --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "Archivist Server $version · Linux and NAS" \
+              --notes "Install with Docker Compose on Linux or a NAS. See the [setup guide](https://github.com/$GH_REPO/blob/$tag/archivist-server/README.md) and [release notes](https://github.com/$GH_REPO/blob/$tag/archivist/CHANGELOG.md). Back up your data before updating. Home Assistant users update in Home Assistant."
+          fi
+          gh release upload "$tag" "${files[@]}" SHA256SUMS --clobber
+          mkdir "$RUNNER_TEMP/verify"
+          gh release download "$tag" --dir "$RUNNER_TEMP/verify"
+          (cd "$RUNNER_TEMP/verify" && sha256sum -c SHA256SUMS)
+          cmp SHA256SUMS "$RUNNER_TEMP/verify/SHA256SUMS"
+          flags=(--draft=false --latest=false)
+          if [[ "$version" == *-* ]]; then flags+=(--prerelease); fi
+          gh release edit "$tag" "${flags[@]}"
+          for f in SHA256SUMS "${files[@]}"; do
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/$GH_REPO/releases/download/$tag/$f" -o "$RUNNER_TEMP/public-$f"
+            cmp "$f" "$RUNNER_TEMP/public-$f"
+          done

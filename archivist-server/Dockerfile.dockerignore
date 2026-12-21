@@ -1,0 +1,4 @@
+**
+!archivist/
+archivist/**
+!archivist/runtime-manifest.json

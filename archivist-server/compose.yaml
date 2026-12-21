@@ -1,0 +1,46 @@
+name: archivist
+
+services:
+  server:
+    image: "${ARCHIVIST_IMAGE:-archivist-server:local}"
+    pull_policy: never
+    # The release loads a local image. A source checkout also supports docker compose build.
+    build:
+      context: ..
+      dockerfile: archivist-server/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      ARCHIVIST_OPTIONS: /data/standalone-options.json
+      ARCHIVIST_AUTO_IDENTIFY: "${ARCHIVIST_AUTO_IDENTIFY:-0}"
+    ports:
+      - "${ARCHIVIST_BIND_ADDRESS:-127.0.0.1}:5056:5056"
+    volumes:
+      - archivist-data:/data
+      - type: bind
+        source: "${ARCHIVIST_MEDIA_PATH:?Set ARCHIVIST_MEDIA_PATH in .env to an existing absolute host directory}"
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5056/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  archivist-data:

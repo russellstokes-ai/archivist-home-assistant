@@ -1,40 +1,75 @@
 # Archivist for Home Assistant
 
-## Comic specials and annuals
+[Latest QA release notes](CHANGELOG.md) for Archivist Server on Home Assistant. Running Docker directly on a Linux server or NAS? Use the [standalone guide](../archivist-server/README.md).
 
-Open **Find match**. Enter the title or series and the year on the cover. Leave the issue blank if you’re unsure. Choose **Search**, check the suggested issue, then select **Use issue** and confirm.
+[Install](#install) · [First scan](#first-scan) · [Reader access](#reader-access) · [Backup and recovery](#backup-and-recovery) · [Troubleshooting](#troubleshooting) · [Find a match](#find-a-match)
 
 ## Install
 
-Add `https://github.com/russellstokes-ai/archivist-home-assistant` in **Settings → Apps → Install app → menu → Repositories**. Install **Archivist**, start it, and choose **Open Web UI**. The app requires Home Assistant with Supervisor and an amd64 or aarch64 host. It downloads the corresponding public runtime release and checks its SHA-256 against the included manifest. A GitHub login is not required. Installation requires internet access and the matching release files must be available.
+You need Home Assistant with Supervisor, internet access for installation and a 64-bit Intel/AMD (`amd64`) or ARM (`aarch64`) host. If you already have Archivist, follow [Update Archivist](#update-archivist).
+
+1. In **Settings → Apps → Install app → ⋮ → Repositories**, add `https://github.com/russellstokes-ai/archivist-home-assistant`.
+2. Choose **Archivist → Install**. The installer checks the downloaded server against the SHA-256 checksum for your hardware. No GitHub account is required.
+3. Review **Configuration** before the first scan. Leave `data_path` at `/data` for a new installation.
+
+## Privacy before scanning
+
+**Automatic online matching is on by default.** Search and artwork providers may receive your IP address and clues from filenames or tags, including titles, authors, series, identifiers and issue numbers. Cover requests can reveal reading choices.
+
+To keep automatic checks local, switch off `auto_identify` and save before starting. If Archivist is already running, restart it before adding folders. Manual catalogue searches still go online. Read **Privacy Policy** during setup, on the unlock screen or from your profile menu.
+
+## First scan
+
+1. Choose **Start → Open Web UI**. Home Assistant opens the shared administrator profile. Limit panel access to trusted administrators.
+2. Choose **Add folder** on Shelf or go to **Manage → Folders → Add folder**. Choose a folder such as `/media/books` or `/share/audiobooks` and name its library space.
+3. Select **Scan library**, then **Identify & populate**. Check published titles in **Library** and open **Needs review** for uncertain matches. With automatic matching off, Archivist can still use local file details.
+
+The app has write access to mapped media and shared folders. Keep **Save metadata → Database only** to save catalogue edits without changing media. Back up the originals before enabling [file changes](#saving-confirmed-metadata).
+
+## Reader access
+
+Create a profile for each reader in **Admin → Users & access**. Assign libraries, grant editing only where needed and give the reader their own key privately. They can sign in at the direct server address. For direct administrator access, set a separate owner key in **Admin → Server & backups → Phone connection**.
+
+For Android, enter the direct server address and the reader’s full access key. Use the Home Assistant host address with port `5056` for local HTTP on a trusted network. The Home Assistant panel URL is for the web interface only. For remote access, use a private network or HTTPS. Never forward port `5056` to the internet. Optional HTTPS uses `remote_https: true`, port `5443` and readable certificate and key files under `/ssl`. Check the `certfile` and `keyfile` settings before restarting.
+
+**My stats** is available on Shelf and in the profile menu. **Admin → Overview** shows library, discovery, storage and account totals.
+
+## Backup and recovery
+
+1. Finish scans, file edits and repairs. In **Admin → Server & backups → Backup & recovery**, choose **Download backup**. Save the database somewhere separate from your server.
+2. Make a Home Assistant backup that includes Archivist. Keep a separate backup of the original media. The database download contains private paths, accounts and reading history. Catalogue keys are stored separately and may be included in the Home Assistant backup. Protect all copies.
+3. To recover the database, save a current backup first. The upload limit is 256 MiB. For larger libraries, use a complete app backup. Under **Backup & recovery**, select the saved `.db` file and choose **Verify & stage restore**. Confirm, wait for verification and restart Archivist in Home Assistant. This replaces the active database on restart. Changes made since the backup may be lost.
+4. Sign in again. Check folders, reading positions, permissions and catalogue connections. Revoke any keys or permissions that were removed after the backup before reopening access.
+
+**Before a second database restore**, check for an earlier recovery copy. Archivist keeps the previous database as `archivist.db.before-restore` and will stop at startup if a second restore would overwrite it. Stop the app and archive that copy and any matching `-wal` and `-shm` files together outside the data folder. If you cannot access the app’s data, use a complete Home Assistant backup or ask for help before staging another restore.
+
+## Update Archivist
+
+[Back up](#backup-and-recovery) first. Keep the previous version and its matching backup together. In **Settings → Apps → Archivist**, choose **Update**. Refresh the app store’s update list if needed. Check a folder, open a title and verify a reader’s progress.
+
+If you need to roll back, stop Archivist and restore the previous app version together with its pre-update data. Opening an upgraded database with an older server can put your library at risk.
+
+Use **Library → ⋮ → Archivist Assist** on existing books without repeating the scan. For previously scanned folders, choose **Identify & populate** to use the new automatic checks. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
+
+When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| Archivist is missing from the store | Confirm that Supervisor is present, check the repository address and refresh the store. |
+| Installation fails | Check the app log, host architecture and internet access. If a download or checksum fails repeatedly, report the version and error. Keep verification enabled. |
+| A folder is empty or missing | Check the storage connection and confirm the expected files are visible to Home Assistant under the same path before rescanning. |
+| Direct sign-in fails | Check the server address, published port, `allow_lan` setting and full access key. Choose **Open Web UI** in Home Assistant to manage access. |
+| A scan finds files but some titles are missing | Check **Activity** and **Needs review**. Confirm the reader has access to that library. |
+
+For help, give the QA version, host architecture, last action and exact error. Remove names, paths, addresses, keys and book details. Keep backups, configuration files and discovery reports private. The **Privacy Policy** includes contact details for privacy questions.
 
 ## Restore or reconnect a book
 
 In Library, open the three-dot menu and choose **Remove from library** to remove a listing for everyone. The original files, bookmarks and progress stay in place. To restore the entry, choose **Manage → Folders → Removed & missing**.
 
 If you moved a file, scan its original folder first. Choose **Relink** on the missing entry and confirm the exact file. Only eligible files of the same size and format in the same source appear. If a drive is offline, reconnect it and rescan instead.
-
-## Update an existing installation
-
-Finish any file repairs and back up the app and media first. Open the installed **Archivist** entry in **Settings → Apps** and select **Update**. If the new version has not appeared yet, refresh the app store’s update list. An installation from this repository keeps its library, settings and access keys during the update.
-
-## First run
-
-Automatic online matching is on by default. It can send titles, creators, series, issue numbers and identifiers to catalogue services. Cover requests can also reveal reading choices. For local matching, switch off `auto_identify` and restart before adding folders. Manual catalogue searches still go online.
-
-Open Archivist through Home Assistant. Create a user in **Admin → Users & access** and assign their libraries. They can sign in straight away with their own key. For direct administrator access, set a separate owner key in **Admin → Server & backups → Phone connection**. New administrators can choose **Add folder** on Shelf. **Skip for now** dismisses setup permanently. You can always use **Manage → Folders → Add folder**. Browse or enter a folder under `/media` or `/share`. The new folder is selected automatically. Choose **Scan library**, then **Identify & populate**. Owners can add another folder here at any time. Published books appear in **Library**. The database is stored under `/data`. The mapped media folders permit explicitly requested file operations.
-
-For Android, use the direct server address and an access key. The Home Assistant ingress URL is for the web UI. Port 5056 is local HTTP. Optional HTTPS on port 5443 requires `remote_https: true` and readable certificate and key files in `/ssl`. Use HTTPS or a trusted private network for access away from home. Do not expose plain HTTP to the public internet.
-
-Shelf and Library show square audiobook covers. The player uses a portrait book jacket. Assist checks for missing covers in libraries enrolled in Identify & populate. It can send the recording identifier, title, author and narrator to Audible UK and, if necessary, Audible US. Where the narrator is known, catalogue artwork must match that credit. To supply your own image, open **Find match → Edit manually → Upload cover** and choose a JPEG or PNG. Adjust the square crop for an audiobook. **Save cover only** leaves the title and review status unchanged.
-
-In **Library**, open **⋮ → Change cover** on an audiobook. Where available, the language is shown with each recording. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
-
-Open **Privacy Policy** during setup, on the unlock screen or from your profile menu.
-
-## Reading profiles
-
-Home Assistant ingress uses the shared administrator profile. For separate reading histories, create a profile for each reader in **Admin → Users & access** and sign in at the direct server address with that reader’s key. **My stats** is available on Shelf and in the profile menu. **Admin → Overview** shows library, discovery, storage and account totals.
 
 ## Reading offline
 
@@ -43,6 +78,12 @@ Sign in with your own profile once while online, then download a title before le
 With a compatible Android app, bookmarks, highlights and notes for server titles also follow your profile. Notes for books that exist only on the device stay there. Reading time and page counts for those books can sync without filenames or titles. The database backup includes synced profile data, so keep backups private.
 
 In a browser, keep the reader open until a connection returns if an interrupted save is pending.
+
+## Audiobook artwork
+
+Shelf and Library show square audiobook covers. The player uses a portrait book jacket. Assist checks for missing covers in libraries enrolled in Identify & populate. It can send the recording identifier, title, author and narrator to Audible UK and, if necessary, Audible US. Where the narrator is known, catalogue artwork must match that credit. To supply your own image, open **Find match → Edit manually → Upload cover** and choose a JPEG or PNG. Adjust the square crop for an audiobook. **Save cover only** leaves the title and review status unchanged.
+
+In **Library**, open **⋮ → Change cover** on an audiobook. Where available, the language is shown with each recording. If there are several recordings, select one. Adjust the title or add a narrator, preview a result and choose **Save cover**. **Search metadata** changes book details separately. The cover is saved on the server. Your media files stay unchanged.
 
 ## Saving confirmed metadata
 
@@ -55,12 +96,6 @@ In **Manage → Folders**, open **Save metadata** for the folder, choose a desti
 Audio uses album and album artist for the book title and author. This preserves track titles, performers and chapters. Comic archives use ComicInfo.xml. EPUB uses the book’s package metadata. Archivist leaves ambiguous, protected or incompatible layouts alone. PDF, CBR, CBT, ZIP, OGG, FLAC and WAV use companions only. A companion preserves more fields than the embedded tags. A restored file can supply details without automatically verifying an online edition.
 
 Choose **Refresh status** to see completed, pending or failed files. **Companion only** means the original was left alone. For **out of date**, rescan and check the file before confirming again. For a failed save, check folder permissions, available space and any existing companion before using **Retry failed**. Read-only media retain the database edit. Switching destinations clears pending and failed requests. It does not undo completed changes.
-
-## Updating from an earlier version
-
-Back up Archivist before updating. Your library and review queue carry over. Use **Library → ⋮ → Archivist Assist** on existing books without repeating the scan. For previously scanned folders, choose **Identify & populate** to use the new automatic checks. For new files, choose **Manage → Folders → Scan & identify**, then **Scan library** and **Identify & populate**.
-
-When online matching is enabled, Assist checks valid ISBNs with Open Library and can request missing details from Inventaire using the ISBN and linked record IDs. Comic lookup reuses Grand Comics Database series results. A provider delay leaves lookups pending for a later retry.
 
 ## Explore and listen
 
@@ -89,6 +124,10 @@ On a touchscreen, swipe over the fitted Atlas to scroll. Zoom in to pan and use 
 ## Download a discovery report
 
 After scanning a folder, open its **Scan & identify** page in **Manage → Folders** and choose **Download discovery report**. Download again after **Identify & populate** to include the latest results. The JSON includes relative filenames, so share it only with people you choose.
+
+## Comic specials and annuals
+
+Open **Find match**. Enter the title or series and the year on the cover. Leave the issue blank if you’re unsure. Choose **Search**, check the suggested issue, then select **Use issue** and confirm.
 
 ## Manage comic volumes
 
@@ -146,11 +185,3 @@ Use **Enter ID** for an ISBN, ASIN, GCD issue ID or Metron issue ID. You can pas
 3. Search by title or paste an ISBN, ASIN or supported catalogue link. Compare options from the available catalogues. **Search wider** can help if the first results are poor.
 4. Choose the matching title or edition, or **Edit manually**. Check the genre and year. **Match story** keeps a collection together. **Find this issue** looks up a related issue separately. For audio, compare narrators and runtimes. **Use cover only** changes the artwork without changing the title. If an ASIN cannot be verified, try a title and author search.
 5. Choose **Confirm match** or **Confirm details**. Eligible titles leave **Needs review** and appear in **Library** and **Atlas** automatically. If a file needs attention, Assist explains why. A title deliberately kept unpublished stays unpublished. File updates follow your metadata settings.
-
-## Backups and updates
-
-Keep backups of the app data and your original media separately. Before a QA upgrade, retain a recoverable backup and the prior app version. A rollback may require restoring matching pre-upgrade data along with the earlier runtime.
-
-After restoring a database, sign in again. Check profile keys, permissions and catalogue connections before reopening access. Reapply any revocations made since the backup.
-
-Keep database exports private. They include file paths, account details and reading history. Catalogue keys are stored separately and may be included in a full Home Assistant backup.

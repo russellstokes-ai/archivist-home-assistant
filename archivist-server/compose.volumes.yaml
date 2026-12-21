@@ -1,0 +1,17 @@
+# Optional. Set both additional paths in .env, then use these files together.
+# docker compose -f compose.yaml -f compose.volumes.yaml up -d
+services:
+  server:
+    volumes:
+      - type: bind
+        source: "${ARCHIVIST_AUDIO_HOST_PATH:?Set ARCHIVIST_AUDIO_HOST_PATH to an existing absolute host directory}"
+        target: /extra-media/audiobooks
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${ARCHIVIST_COMICS_HOST_PATH:?Set ARCHIVIST_COMICS_HOST_PATH to an existing absolute host directory}"
+        target: /extra-media/comics
+        read_only: true
+        bind:
+          create_host_path: false
