@@ -17,7 +17,7 @@ case "$url" in
   "https://github.com/russellstokes-ai/archivist-home-assistant/releases/download/server-v$VERSION/SHA256SUMS") cp "$DIR/SHA256SUMS" "$target" ;;
   "https://api.github.com/repos/russellstokes-ai/archivist-home-assistant/releases?per_page=100")
     # A newer Home Assistant tag and unrelated releases must be ignored.
-    printf '[{"tag_name":"ha-server-99.0.0"},{"tag_name":"server-v0.9.9"},{"tag_name": "server-v%s"},{"tag_name":"server-v0.1.0"}]\n' "$VERSION" > "$target" ;;
+    printf '[{"tag_name":"ha-server-99.0.0"},{"tag_name":"server-v88.0.0-qa.1"},{"tag_name":"server-v99.0.0-rc.1"},{"tag_name":"server-v0.9.9"},{"tag_name": "server-v%s"},{"tag_name":"server-v0.1.0"}]\n' "$VERSION" > "$target" ;;
   *) echo "Unexpected request" >&2; exit 1 ;;
 esac
 SH
@@ -33,7 +33,7 @@ sed -i '1s/^./X/' "$DIR/SHA256SUMS"
 if sh install.sh "$VERSION"; then exit 1; fi
 cmp .env "$RUNNER_TEMP/original-env"
 (cd "$DIR" && sha256sum "$FILE" > SHA256SUMS)
-sh install.sh
+case "$VERSION" in *-*) sh install.sh "$VERSION" ;; *) sh install.sh ;; esac
 sh install.sh --version
 grep -Fx "ARCHIVIST_IMAGE=archivist-server:$VERSION" .env
 diff <(grep -v '^ARCHIVIST_IMAGE=' "$RUNNER_TEMP/original-env") <(grep -v '^ARCHIVIST_IMAGE=' .env)

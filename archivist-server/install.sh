@@ -10,7 +10,7 @@ arg=${1:-}
 case "$arg" in
     --help|-h) usage; exit 0 ;;
     --check|--version|'') ;;
-    *) printf '%s\n' "$arg" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$' || die 'Use a version such as 0.10.0-qa.156.' ;;
+    *) printf '%s\n' "$arg" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(qa|rc)\.[0-9]+)?$' || die 'Use a version such as 1.0.0.' ;;
 esac
 for bin in docker curl sha256sum mktemp awk sed; do require "$bin"; done
 docker compose version >/dev/null || die 'Docker Compose v2 is required.'
@@ -75,10 +75,10 @@ newest() {
 }
 version=$arg
 if [ -z "$version" ]; then
-    # Anonymous requests list published releases, including QA prereleases.
+    # Follow stable versions by default. Previews require an explicit version.
     get "https://api.github.com/repos/$repo/releases?per_page=100" "$work/releases.json" ||
         die 'Cannot list public releases. Retry later or specify a known version.'
-    version=$(grep -Eo '"tag_name"[[:space:]]*:[[:space:]]*"server-v[0-9a-z.-]+"' "$work/releases.json" |
+    version=$(grep -Eo '"tag_name"[[:space:]]*:[[:space:]]*"server-v[0-9]+[.][0-9]+[.][0-9]+"' "$work/releases.json" |
         sed 's/.*server-v//;s/"$//' | newest)
     [ -n "$version" ] || die 'No public standalone release found. Check available versions before retrying.'
 fi
