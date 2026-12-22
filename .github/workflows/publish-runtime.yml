@@ -14,7 +14,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ha-server-1.0.0
-      TARGET: 09cf3922f3da80d754663db205b8a7f0bfab87f9
+      TARGET: 1cad12b6ceba7e3e09f597b2d797166bedf12864
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 09cf3922f3da80d754663db205b8a7f0bfab87f9
+          ref: 1cad12b6ceba7e3e09f597b2d797166bedf12864
           persist-credentials: false
       - name: Exercise the same installer that Home Assistant will receive
         env:
