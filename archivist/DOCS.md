@@ -1,6 +1,6 @@
 # Archivist for Home Assistant
 
-[Latest QA release notes](CHANGELOG.md) for Archivist Server on Home Assistant. Running Docker directly on a Linux server or NAS? Use the [standalone guide](../archivist-server/README.md).
+[Latest release notes](CHANGELOG.md) for Archivist Server on Home Assistant. Running Docker directly on a Linux server or NAS? Use the [standalone guide](../archivist-server/README.md).
 
 [Install](#install) · [First scan](#first-scan) · [Reader access](#reader-access) · [Backup and recovery](#backup-and-recovery) · [Troubleshooting](#troubleshooting) · [Find a match](#find-a-match)
 
@@ -63,7 +63,7 @@ When online matching is enabled, Assist checks valid ISBNs with Open Library and
 | Direct sign-in fails | Check the server address, published port, `allow_lan` setting and full access key. Choose **Open Web UI** in Home Assistant to manage access. |
 | A scan finds files but some titles are missing | Check **Activity** and **Needs review**. Confirm the reader has access to that library. |
 
-For help, give the QA version, host architecture, last action and exact error. Remove names, paths, addresses, keys and book details. Keep backups, configuration files and discovery reports private. The **Privacy Policy** includes contact details for privacy questions.
+For help, give the server version, host architecture, last action and exact error. Remove names, paths, addresses, keys and book details. Keep backups, configuration files and discovery reports private. The **Privacy Policy** includes contact details for privacy questions.
 
 ## Restore or reconnect a book
 

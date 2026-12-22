@@ -1,6 +1,6 @@
 # Archivist Server on Linux and NAS
 
-Run Archivist with Docker Compose on a Linux host or a NAS with Docker access. [Latest QA release notes](../archivist/CHANGELOG.md). For Home Assistant with Supervisor, use the [Home Assistant installer](../README.md#home-assistant).
+[Free for personal and household use](../LICENSE.md). Run Archivist with Docker Compose on a Linux host or a NAS with Docker access. [Latest release notes](../archivist/CHANGELOG.md). For Home Assistant with Supervisor, use the [Home Assistant installer](../README.md#home-assistant).
 
 [Install](#install) · [Open Archivist](#open-archivist) · [Network access](#network-access) · [Backups](#backups) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
 
@@ -46,7 +46,7 @@ sh install.sh
 docker compose ps
 ```
 
-The installer chooses the image for your hardware, checks its SHA-256 checksum and starts the server. To select a particular QA build, pass its version. For example, `sh install.sh 0.10.0-qa.156` selects QA156.
+The installer chooses the image for your hardware, checks its SHA-256 checksum and starts the server. To select a particular build, pass its version. For example, `sh install.sh 1.0.0` selects version 1.0.0.
 
 <details>
 <summary>Alternative for a fresh installation · Build the image locally</summary>
@@ -102,7 +102,7 @@ Archivist keeps `archivist.db.before-restore` after a restore. Before another re
 
 ## Updates
 
-[Back up](#backups) first. Run `sh install.sh` in your existing installation folder for the latest published standalone version, including preview builds. For a specific update, pass its version. The installer refuses downgrades. Keep your existing `.env` and Compose files. Check `docker compose ps`, open a title and verify a reader’s progress.
+[Back up](#backups) first. Run `sh install.sh` in your existing installation folder for the latest stable standalone version. For a specific update, pass its version. The installer refuses downgrades. Keep your existing `.env` and Compose files. Check `docker compose ps`, open a title and verify a reader’s progress.
 
 If an update fails after starting the server, the installer retains the previous `.env` image setting. The container or database may already have changed. Check `docker compose logs --tail=50 server` before restarting.
 
@@ -117,4 +117,4 @@ To roll back, stop the server and restore the previous image, configuration and 
 | An expected folder is empty | Check the host mount, permissions and container path. Reconnect a missing share in its original location before rescanning. |
 | Library appears empty after an update | Stop before creating a new owner. Check the Compose project name and existing data volume. |
 
-When asking for help, include the QA version, host architecture, installation step and exact error. Remove names, addresses, paths, book details and credentials. Keep `.env`, backups, logs and discovery reports private.
+When asking for help, include the server version, host architecture, installation step and exact error. Remove names, addresses, paths, book details and credentials. Keep `.env`, backups, logs and discovery reports private.

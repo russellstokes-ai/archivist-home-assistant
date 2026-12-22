@@ -1,8 +1,8 @@
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 LABEL org.opencontainers.image.title="Archivist Server" org.opencontainers.image.source="https://github.com/russellstokes-ai/archivist-home-assistant"
-RUN apk add --no-cache ca-certificates jq ffmpeg poppler-utils tesseract-ocr tesseract-ocr-data-eng unzip
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates jq ffmpeg poppler-utils tesseract-ocr tesseract-ocr-data-eng unzip
 COPY archivist/runtime-manifest.json /tmp/runtime-manifest.json
 RUN set -eu; \
     case "$(apk --print-arch)" in x86_64) native_arch=amd64 ;; aarch64) native_arch=aarch64 ;; *) echo 'Unsupported architecture' >&2; exit 1 ;; esac; \

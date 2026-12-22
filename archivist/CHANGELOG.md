@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0
+
+Archivist Server is available for personal and household self-hosting on Home Assistant, Linux and NAS. Before updating, back up your server data and original media.
+
+- Update the server network and text libraries and the browser sign-in library. Refresh the runtime image and installed packages.
+- Save the file inventory and book groups together. A failed scan keeps the previous catalogue intact.
+- Reject incomplete or inconsistent database restores before a restart.
+- Retry temporary artwork failures and use a valid cached alternative if an image is damaged.
+- Keep ten-letter titles such as Bloodlines in title search. Use Enter ID for a letter-only ASIN.
+
 ## 0.10.0-qa.157
 
 - Keep the current browser signed in when you change the owner key. Other owner sessions close.

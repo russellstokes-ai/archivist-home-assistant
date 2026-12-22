@@ -1,9 +1,9 @@
-ARG BUILD_VERSION=0.10.0-qa.157
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+ARG BUILD_VERSION=1.0.0
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="app" io.hass.arch="${BUILD_ARCH}"
-RUN apk add --no-cache ca-certificates jq ffmpeg poppler-utils tesseract-ocr tesseract-ocr-data-eng unzip
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates jq ffmpeg poppler-utils tesseract-ocr tesseract-ocr-data-eng unzip
 COPY runtime-manifest.json /tmp/runtime-manifest.json
 RUN set -eu; \
     case "$(apk --print-arch)" in x86_64) native_arch=amd64 ;; aarch64) native_arch=aarch64 ;; *) echo 'Unsupported architecture' >&2; exit 1 ;; esac; \
