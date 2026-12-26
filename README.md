@@ -6,7 +6,7 @@
 
 Bring your books, audiobooks and comics together on your own server. Browse covers, read or listen in the browser, and pick up where you left off. Give each reader a key, choose which libraries they can open and keep their reading histories separate.
 
-**Version 1.0.0** · [Free for personal and household use](LICENSE.md) · [Latest release notes](archivist/CHANGELOG.md) · [Home Assistant guide](archivist/DOCS.md) · [Linux and NAS guide](archivist-server/README.md)
+**Version 1.0.1** · [Free for personal and household use](LICENSE.md) · [Latest release notes](archivist/CHANGELOG.md) · [Home Assistant guide](archivist/DOCS.md) · [Linux and NAS guide](archivist-server/README.md)
 
 ## What you can do
 

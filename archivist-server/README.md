@@ -46,7 +46,7 @@ sh install.sh
 docker compose ps
 ```
 
-The installer chooses the image for your hardware, checks its SHA-256 checksum and starts the server. To select a particular build, pass its version. For example, `sh install.sh 1.0.0` selects version 1.0.0.
+The installer chooses the image for your hardware, checks its SHA-256 checksum and starts the server. To select a particular build, pass its version. For example, `sh install.sh 1.0.1` selects version 1.0.1.
 
 <details>
 <summary>Alternative for a fresh installation · Build the image locally</summary>

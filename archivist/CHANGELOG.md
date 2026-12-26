@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- Switch between Titles and Series in Library. Open a series to see its volumes and your next read.
+- Sort by publication year or series order. Numbered issues now sort in sequence, including fractional issues.
+- Pinch to zoom around your fingers and pan long comic pages. Double-tap a blank margin for full screen or a speech bubble to enlarge it.
+- Common controls follow your browser language. Untranslated text stays in English.
+
+Back up your server data and media before updating. Existing libraries do not need a rescan.
+
 ## 1.0.0
 
 Archivist Server is available for personal and household self-hosting on Home Assistant, Linux and NAS. Before updating, back up your server data and original media.
