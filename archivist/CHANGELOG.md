@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3
+
+- Continue stays first on your Shelf. Open a series to resume a title or see the next numbered volume.
+- Choose Books, Audio or Comics for suggestions based on your own progress, favourites and ratings. Each reader sees only titles in their libraries.
+- Expand Favourites, Collections by genre or Recently added when you want them.
+- Cover and stack transitions respect reduced motion preferences.
+- The updated privacy policy and third-party notices are available offline.
+
+Back up your server data and media before updating. Your library and sign-in stay in place.
+
 ## 1.0.2
 
 - Library remembers filters and sort order. Numbered titles sort naturally in both directions.
