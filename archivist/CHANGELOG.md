@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2
+
+- Library remembers filters and sort order. Numbered titles sort naturally in both directions.
+- Series shows progress and gaps in numbered runs.
+- Atlas keeps stars and labels together while you pan and zoom.
+- Find match can suggest Wikidata records for comics without issue numbers, including annuals and specials.
+- Identified LibriVox recordings can use matching Internet Archive cover art.
+
+Back up your server data and media before updating. Your existing library and sign-in remain in place.
+
 ## 1.0.1
 
 - Switch between Titles and Series in Library. Open a series to see its volumes and your next read.
