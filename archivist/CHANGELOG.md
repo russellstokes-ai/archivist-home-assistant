@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+
+- Read supported comics and ebooks in a two-page spread on large Android screens with a compatible Archivist app. Switch back to a single page at any time.
+- Use the keyboard or mouse wheel to turn pages on supported Android desktop setups.
+- More labels follow your browser language across Library, Shelf, Atlas, Stats, reader controls, setup and administration. Book titles and metadata stay in their original language.
+
 ## 1.0.4
 
 - Open an Atlas category or author to see individual titles, even if Library was last in Series mode. Edit the search to look beyond that author.
