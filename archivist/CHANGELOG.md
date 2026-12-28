@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4
+
+- Open an Atlas category or author to see individual titles, even if Library was last in Series mode. Edit the search to look beyond that author.
+- Library refreshes after returning from the browser reader. Paging uses the latest results, and a temporary server outage keeps the previous view available.
+- Shelf aligns audiobook and book covers within a series. Narrow controls and long labels have more room.
+- Library, Atlas, Continue and Stats use the same series when the files agree and the title has no recorded series.
+- A short search in the metadata editor keeps previous matches usable. Atlas explains when a library exceeds the current size limit.
+- Whole-book progress uses known track durations immediately. A short final ebook section can count as finished when it fits on screen.
+
 ## 1.0.3
 
 - Continue stays first on your Shelf. Open a series to resume a title or see the next numbered volume.
