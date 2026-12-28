@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- More of the interface follows your browser language, including search, cover selection, file reviews, playback, administration and accessibility labels.
+- Keep names, titles, file paths and saved metadata in their original form. No rescan required.
+
 ## 1.0.5
 
 - Read supported comics and ebooks in a two-page spread on large Android screens with a compatible Archivist app. Switch back to a single page at any time.
