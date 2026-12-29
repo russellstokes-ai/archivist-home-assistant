@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- Search across titles, series and creators. Open a contributor to see their roles and other works in your library.
+- Review metadata changes before applying them. Check field history and undo supported edits under Manage → Bulk edit → Metadata.
+- Keep your place in Atlas when you tap away from a selection. Reopen the details or close them to clear the selection.
+- Download a personal Year in Books PDF for a completed year with recorded activity.
+- Keep existing covers visible while the library refreshes.
+
+Back up your Archivist data and media before updating. Existing installations keep their library and connection settings. Metadata history starts with edits made through the new review tools.
+
 ## 1.0.6
 
 - More of the interface follows your browser language, including search, cover selection, file reviews, playback, administration and accessibility labels.

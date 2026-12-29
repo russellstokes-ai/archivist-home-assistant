@@ -97,9 +97,15 @@ Audio uses album and album artist for the book title and author. This preserves 
 
 Choose **Refresh status** to see completed, pending or failed files. **Companion only** means the original was left alone. For **out of date**, rescan and check the file before confirming again. For a failed save, check folder permissions, available space and any existing companion before using **Retry failed**. Read-only media retain the database edit. Switching destinations clears pending and failed requests. It does not undo completed changes.
 
+## Review metadata
+
+Open **Manage → Bulk edit → Metadata**. Choose a title, edit a field, then choose **Preview changes** to see the old and new values. Check the titles in the preview before choosing **Apply changes**. This review updates your library records and leaves the original files alone.
+
+Choose **Undo** on the result to reverse that batch. Later edits and locked fields stay in place. History starts with edits made through these tools. Back up your media and server data before any separate file write-back.
+
 ## Explore and listen
 
-Open your profile in the top right and choose **Appearance**. **Default** uses Archivist teal, **Light** uses a pale background and **Dark** uses black. Each profile has its own choice in this browser. Open **My stats** to explore Reading Rhythm by day, week, month or year.
+Open your profile in the top right and choose **Appearance**. **Default** uses Archivist teal, **Light** uses a pale background and **Dark** uses black. Each profile has its own choice in this browser. Open **My stats** to explore Reading Rhythm by day, week, month or year. For a completed year with recorded activity, open the year report, choose the year and select **Download PDF**. You can leave your name off the report. Only recorded activity is included.
 
 Atlas and Library group related genres together. For example, Sci-Fi includes Space Opera. A title can appear under several genres and still counts once in your library total. The original tags stay intact.
 
