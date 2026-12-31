@@ -184,10 +184,12 @@ Owners start in **Manage → Folders**. Open **Needs review** for one folder or 
 
 In **Library**, open **⋮** on a cover to choose **Archivist Assist**, **Enter ID**, **Edit details** or **Change cover**. Owners and editors see the menu for titles they can edit.
 
+To change just the artwork, open **Cover**, choose **Upload cover**, then **Save cover only**. For an audiobook, check the recording and adjust the square crop if needed. To save both artwork and corrections, use **Edit details** and choose **Save details & cover**.
+
 Use **Enter ID** for an ISBN, ASIN, GCD issue ID or Metron issue ID. You can paste a GCD or Metron issue link. ASIN lookup needs ISBNLab and Metron uses your connected account. Check the preview before confirming.
 
 1. Choose **Archivist Assist** from the cover menu or **Find match** in **Needs review**.
 2. Compare the file and cover with the suggestions. Edit the title or other clues and search again. For comics, you can search by story or series. Issue and publisher are optional. Keep the full range for a collection.
 3. Search by title or paste an ISBN, ASIN or supported catalogue link. Compare options from the available catalogues. **Search wider** can help if the first results are poor.
-4. Choose the matching title or edition, or **Edit manually**. Check the genre and year. **Match story** keeps a collection together. **Find this issue** looks up a related issue separately. For audio, compare narrators and runtimes. **Use cover only** changes the artwork without changing the title. If an ASIN cannot be verified, try a title and author search.
+4. Choose the matching title or edition, or **Edit details**. Check the genre and year. **Match story** keeps a collection together. **Find this issue** looks up a related issue separately. For audio, compare narrators and runtimes. **Use cover only** changes the artwork without changing the title. If an ASIN cannot be verified, try a title and author search.
 5. Choose **Confirm match** or **Confirm details**. Eligible titles leave **Needs review** and appear in **Library** and **Atlas** automatically. If a file needs attention, Assist explains why. A title deliberately kept unpublished stays unpublished. File updates follow your metadata settings.

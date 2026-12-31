@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- Keep your place in Library and Shelf during refreshes. Unchanged covers stay visible and newer searches cancel older requests.
+- Pan and zoom Atlas with fewer redraws.
+- Switch between Find match, Edit details and Cover in Archivist Assist. Save artwork on its own or alongside your corrections.
+- Restore Metadata Review under Manage → Bulk edit and improve the visibility of selected controls in light and dark themes.
+- Load the server website faster with compressed scripts and styles. The browser checks for changed files after updates.
+
 ## 1.1.0
 
 - Search across titles, series and creators. Open a contributor to see their roles and other works in your library.
